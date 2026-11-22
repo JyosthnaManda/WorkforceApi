@@ -39,4 +39,7 @@ Things I could not explain clearly or got wrong. Revise these on Day 7 each week
 | 21 Nov | DSA | Always test edge cases: duplicates, empty array, single element | Open |
 
 | 21 Nov | JIT| ReadyToRun or Native AOT| open |
+| 22 Nov | JobDescription | Front-end (Angular/React): not my skill. Prefer backend-focused roles. Review after 20 job descriptions | open|
+
+
 

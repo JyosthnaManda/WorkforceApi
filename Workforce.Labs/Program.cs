@@ -1,6 +1,26 @@
 ﻿using Workforce.Labs.DSA;
 using Workforce.Labs.Week01.TypeSystem;
+using Workforce.Labs.Week01.Runtime;
 
-Console.WriteLine();
-Console.WriteLine("=== DSA: Two Sum ===");
-TwoSum.Run();
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+// ===== Week 1: Type system =====
+Section("W1.1 Struct inside List<T>"); StructInListDemo.Run();
+Section("W1.2 Boxing copy"); BoxingDemo.Run();
+Section("W1.3 Mutable struct via interface"); InterfaceBoxingDemo.Run();
+Section("W1.4 Record vs class equality"); RecordEqualityDemo.Run();
+Section("W1.5 with + shallow copy"); ShallowCopyDemo.Run();
+
+// ===== Week 1: Other =====
+Section("W1.6 GC in action"); GcDemo.Run();
+
+// ===== DSA =====
+Section("DSA: Two Sum"); TwoSum.Run();
+Section("DSA: Two Sum (practice from memory)"); TwoSumPractice.Run();
+Section("DSA: Contains Duplicate"); ContainsDuplicate.Run();
+
+static void Section(string title)
+{
+    Console.WriteLine();
+    Console.WriteLine($"=== {title} ===");
+}
