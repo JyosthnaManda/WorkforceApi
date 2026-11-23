@@ -26,7 +26,7 @@ Status: Open = needs revision · Closed = I can explain it in 30 sec · Later = 
 | 22 Nov | GC | Why generations: "most objects die young"; a Gen 2 collection = full collection (0 + 1 + 2) | Open |
 | 22 Nov | GC | GC frees unreachable memory, not unneeded memory; a growing static list is a logical leak | Closed |
 | 22 Nov | DSA | HashSet: unique values, O(1) Contains/Add; Add returns false if already present | Open |
-
+|
 | 23 Nov | GC | LOH threshold = 85,000 bytes (85 KB), not 80,000; LOH is collected with Gen 2 | Open |
 | 23 Nov | DSA / Big-O | Sorting = O(n log n); log n = number of halvings (1,000 → about 10), so n log n is between O(n) and O(n²) | Open |
 | 23 Nov | DSA / Big-O | Two loops one AFTER the other = O(n) + O(n) = O(n); only nested loops = O(n²) | Open |
