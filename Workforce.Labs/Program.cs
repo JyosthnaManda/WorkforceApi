@@ -11,13 +11,15 @@ Section("W1.3 Mutable struct via interface"); InterfaceBoxingDemo.Run();
 Section("W1.4 Record vs class equality"); RecordEqualityDemo.Run();
 Section("W1.5 with + shallow copy"); ShallowCopyDemo.Run();
 
-// ===== Week 1: Other =====
+// ===== Week 1: Runtime =====
 Section("W1.6 GC in action"); GcDemo.Run();
+Section("W1.7 Event-handler leak"); EventLeakDemo.Run();
 
 // ===== DSA =====
 Section("DSA: Two Sum"); TwoSum.Run();
 Section("DSA: Two Sum (practice from memory)"); TwoSumPractice.Run();
 Section("DSA: Contains Duplicate"); ContainsDuplicate.Run();
+Section("DSA: Valid Anagram"); ValidAnagram.Run();
 
 static void Section(string title)
 {
