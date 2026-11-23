@@ -14,6 +14,7 @@ Section("W1.5 with + shallow copy"); ShallowCopyDemo.Run();
 // ===== Week 1: Runtime =====
 Section("W1.6 GC in action"); GcDemo.Run();
 Section("W1.7 Event-handler leak"); EventLeakDemo.Run();
+Section("W1.8 ref / out"); RefOutDemo.Run();
 
 // ===== DSA =====
 Section("DSA: Two Sum"); TwoSum.Run();

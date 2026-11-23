@@ -88,6 +88,10 @@ For "X vs Y?": **what they share → the key difference → when to use each.**
 **30-sec answer:**
 > Both ref and out pass the caller's variable itself, so changes are visible to the caller. With ref the caller must initialise it and the method can read and update it. With out the caller doesn't need to, but the method must assign it before returning, which is why TryParse uses it. in passes a read-only reference to avoid copying large structs, and should be combined with a readonly struct, otherwise the compiler makes defensive copies on every member call.
 
+
+
+**Demo (W1.8):** `RefOutDemo.cs`. Swap without ref: 4, 8 (copies); with ref: 8, 4. TryParseEmployeeId("EMP-101") → True, 101. ReplaceWithoutRef → Asha; ReplaceWithRef → Ravi (caller's variable replaced).
+
 ---
 
 ## 4. Records
@@ -116,3 +120,4 @@ For "X vs Y?": **what they share → the key difference → when to use each.**
 **Demos:**
 - **W1.4** `RecordEqualityDemo.cs`: records `==` True, `ReferenceEquals` False; classes `==` False; record `ToString` prints all properties.
 - **W1.5** `ShallowCopyDemo.cs`: `team2 = team1 with { Name = "Billing" }`; adding Ravi via team2 also shows in team1; team3 with its own new list does not affect team1.
+
