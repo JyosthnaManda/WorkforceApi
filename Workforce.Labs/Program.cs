@@ -21,6 +21,7 @@ Section("DSA: Two Sum"); TwoSum.Run();
 Section("DSA: Two Sum (practice from memory)"); TwoSumPractice.Run();
 Section("DSA: Contains Duplicate"); ContainsDuplicate.Run();
 Section("DSA: Valid Anagram"); ValidAnagram.Run();
+Section("DSA: First Unique Character"); FirstUniqueChar.Run();
 
 static void Section(string title)
 {
