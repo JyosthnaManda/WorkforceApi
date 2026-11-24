@@ -1,6 +1,7 @@
 ﻿using Workforce.Labs.DSA;
 using Workforce.Labs.Week01.TypeSystem;
 using Workforce.Labs.Week01.Runtime;
+using Workforce.Labs.Week01.Delegates;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -15,6 +16,8 @@ Section("W1.5 with + shallow copy"); ShallowCopyDemo.Run();
 Section("W1.6 GC in action"); GcDemo.Run();
 Section("W1.7 Event-handler leak"); EventLeakDemo.Run();
 Section("W1.8 ref / out"); RefOutDemo.Run();
+// ===== Week 1: Delegates =====
+Section("W1.9 Delegates and Events"); DelegatesDemo.Run();
 
 // ===== DSA =====
 Section("DSA: Two Sum"); TwoSum.Run();

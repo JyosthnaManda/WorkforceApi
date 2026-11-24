@@ -36,3 +36,8 @@ Status: Open = needs revision · Closed = I can explain it in 30 sec · Later = 
 | 23 Nov | Memory leaks | Event leak direction: the PUBLISHER (long-lived) holds a reference to the SUBSCRIBER (short-lived) via +=; fix: -= (often in Dispose) | Open |
 | 23 Nov | ref / out | ref on a REFERENCE type lets the method REPLACE the caller's object (team became Ravi); without ref only a copy of the reference is replaced | Open |
 | 24 Nov | DSA | Inner loop from i+1 works for "any duplicate", but NOT for "is this char unique?": must check ALL other positions (j != i), e.g. "aab" | Open |
+| 24 Nov | Events | Wording: say "can't use = to REPLACE or CLEAR the subscribers" (not "can't unsubscribe with ="); -= unsubscribing IS allowed. Why: protects subscribers + no fake notifications | Open |
+| 24 Nov | DSA | Inner loop from i+1 works for "any duplicate", but NOT for "is this char unique?": must check ALL other positions (j != i), e.g. "aab" | Open |
+| 24 Nov | Delegates | Delegate = a variable that HOLDS a method (type-safe reference), not "a type-safe method" | Open |
+| 24 Nov | Events | Wording: say "can't use = to REPLACE or CLEAR the subscribers" (not "can't unsubscribe with ="); -= unsubscribing IS allowed. Why: protects subscribers + no fake notifications | Open |
+| 24 Nov | Closures | for-loop trap: all lambdas share ONE variable i → print its final value (3,3,3); fix: copy into a new local each iteration; foreach is safe since C# 5 | Open |
