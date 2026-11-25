@@ -37,8 +37,11 @@ Status: Open = needs revision · Closed = I can explain it in 30 sec · Later = 
 | 23 Nov | ref / out | ref on a REFERENCE type lets the method REPLACE the caller's object (team became Ravi); without ref only a copy of the reference is replaced | Open |
 | 24 Nov | DSA | Inner loop from i+1 works for "any duplicate", but NOT for "is this char unique?": must check ALL other positions (j != i), e.g. "aab" | Open |
 | 24 Nov | Events | Wording: say "can't use = to REPLACE or CLEAR the subscribers" (not "can't unsubscribe with ="); -= unsubscribing IS allowed. Why: protects subscribers + no fake notifications | Open |
-| 24 Nov | DSA | Inner loop from i+1 works for "any duplicate", but NOT for "is this char unique?": must check ALL other positions (j != i), e.g. "aab" | Open |
 | 24 Nov | Delegates | Delegate = a variable that HOLDS a method (type-safe reference), not "a type-safe method" | Open |
-| 24 Nov | Events | Wording: say "can't use = to REPLACE or CLEAR the subscribers" (not "can't unsubscribe with ="); -= unsubscribing IS allowed. Why: protects subscribers + no fake notifications | Open |
 | 24 Nov | Closures | for-loop trap: all lambdas share ONE variable i → print its final value (3,3,3); fix: copy into a new local each iteration; foreach is safe since C# 5 | Open |
+| 25 Nov | Closures | Loop trap prints 3,3,3 (not 2): i++ makes i = 3, then 3 < 3 stops the loop; lambdas see that final value. Safe loop = foreach | Open |
 | 25 Nov | DSA / Big-O | Two sizes: n words × k letters. Group Anagrams = O(n · k log k) time (sort each word), O(n · k) space (dictionary stores all words), not O(n)/O(1) | Open |
+| 25 Nov | Generics | List<int> vs ArrayList: 3 advantages = type safety at compile time, no casting, NO BOXING (ArrayList stores object → boxes ints) | Open |
+| 25 Nov | Collections | Repeated lookup by unique ID → Dictionary (O(1) each), not List (scans: O(n) each → O(n²) when repeated). Unique ID = perfect dictionary key | Open |
+| 25 Nov | Collections | Stack = LIFO (last in, first out: plates, undo); Queue = FIFO (first in, first out: bank line, job processing) | Open |
+| 25 Nov | Equals/GetHashCode | Order of the answer: GetHashCode picks the bucket → Equals compares inside → only Equals = different buckets = lookup fails / HashSet duplicates → fix: override both or use a record | Open |

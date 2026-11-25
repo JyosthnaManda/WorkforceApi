@@ -159,3 +159,67 @@ For "X vs Y?": **what they share → the key difference → when to use each.**
 
 **Demo (W1.9):** `labs/Workforce.Labs/Week01/Delegates/DelegatesDemo.cs`. Func rule swap 55000 → 45000.0; closure 58000; for loop: Shift 3 ×3; with copy: Shift 0, 1, 2.
 
+
+---
+
+## 6. Generics
+
+**One line:** Generics make a type a placeholder (`<T>`), so the same code works for any type while staying type-safe.
+
+**Must-say words:** placeholder for a type · type-safe at compile time · no casting · no boxing · List<T> vs ArrayList · generics = type placeholder, delegates = method placeholder
+
+**Key points:**
+- Analogy: a labelled storage box. `List<int>` only accepts ints; adding a string is a compile error.
+- `List<T>` vs `ArrayList`: type safety at compile time, no casting, and **no boxing** of value types (ArrayList stores everything as `object`).
+- Use for collections, repositories (`Repository<T>`), API result wrappers (`ApiResult<T>`).
+- **Generics vs delegates:** generics make a **type** a parameter ("what kind of data?"); delegates make a **method** a parameter ("what behaviour?"). `Func<T, TResult>` is both: a generic delegate (used by LINQ).
+- Trade-offs: deeply nested generics are hard to read; over-generic designs hide real differences. Constraints (`where T : ...`) exist; details later.
+
+**30-sec answer:**
+> Generics let me write code once and use it with any type while keeping it type-safe. List<int> only accepts ints, so wrong types are caught at compile time, it needs no casting, and unlike ArrayList it doesn't box value types. I use them for collections, repositories and API wrappers, but avoid over-generic designs that hurt readability.
+
+---
+
+## 7. Collections and their Big-O
+
+**One line:** Pick the collection by how you access the data: by position (List), by key (Dictionary), "is it there?" (HashSet), arrival order (Queue), most recent first (Stack).
+
+**Must-say words:** List index O(1) / Contains O(n) · Dictionary by key O(1) · HashSet Contains O(1) · Queue FIFO · Stack LIFO · List.Contains in a loop = O(n²)
+
+| Collection | Analogy | Use when | Speed |
+|---|---|---|---|
+| `List<T>` | train with numbered coaches | order + index access, add at end, loop through | index/Add O(1); Insert/Remove middle, Contains O(n) |
+| `Dictionary<K,V>` | phone contacts | look up a value by a unique key/ID | by key O(1); by value O(n); no guaranteed order |
+| `HashSet<T>` | guest list at the door | "seen it?", de-duplicate, fast membership | Add/Contains O(1); no order, no index |
+| `Queue<T>` | bank line (FIFO) | process work in arrival order | Enqueue/Dequeue O(1) |
+| `Stack<T>` | pile of plates (LIFO) | undo, back navigation, brackets | Push/Pop O(1) |
+
+**Gotchas:**
+- `List.Contains` inside a loop over n items = n × n = **O(n²)**. Fix: load IDs into a HashSet → O(n).
+- Repeated lookup by a unique ID → **Dictionary**, not List.
+- Only need yes/no → HashSet; need a value → Dictionary.
+- In-memory Queue/Stack are lost on restart and not thread-safe → ConcurrentQueue across threads; **Azure Service Bus** when jobs must survive restarts or be shared across servers.
+- **Stack = LIFO** (last in, first out); **Queue = FIFO** (first in, first out).
+
+**30-sec answer:**
+> I choose by access pattern. List for ordered data and index access, but its Contains is O(n), so inside a loop it becomes O(n²). Dictionary for O(1) lookup by a unique key, HashSet for O(1) "have I seen this?" checks, Queue for first-in-first-out processing, and Stack for last-in-first-out like undo. For jobs that must survive restarts, I'd use a durable queue like Azure Service Bus instead of an in-memory Queue.
+
+---
+
+## 8. Equals and GetHashCode
+
+**One line:** Dictionary and HashSet use GetHashCode to pick the bucket and Equals to compare inside it, so equal objects must have equal hash codes.
+
+**Must-say words:** GetHashCode picks the bucket · Equals compares inside · equal objects → same hash code · override both, same fields · HashCode.Combine · immutable keys · record generates both
+
+**Key points:**
+- Analogy: GetHashCode = which box (bucket); Equals = is this the same item inside the box.
+- A class compares by reference by default: two `new EmployeeKey(101)` are not equal.
+- Override **only Equals** → equal objects get different hash codes → different buckets → lookup fails, HashSet keeps duplicates (compiler warning CS0659).
+- Fix: override both with the same fields (`HashCode.Combine(Id, Dept)` for several), keep key fields immutable, or use a **record**.
+- Mutable key changed after adding → hash changes → entry "lost". A bad hash (e.g. always 0) → one bucket → O(n) lookups.
+
+**30-sec answer:**
+> A Dictionary uses GetHashCode to pick the bucket, then Equals to compare inside that bucket. If I override only Equals, two equal keys can get different hash codes, land in different buckets, and the lookup fails, or a HashSet keeps duplicates. So I always override both using the same fields, keep key fields immutable, or simply use a record, which generates both.
+
+**Demo (W1.10):** `labs/Workforce.Labs/Week01/Collections/EqualityDemo.cs`. No overrides → not found; Equals only → Equals True but not found, HashSet count 2; both overridden → found; record → found.

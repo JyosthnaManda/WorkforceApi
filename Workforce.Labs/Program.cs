@@ -2,6 +2,7 @@
 using Workforce.Labs.Week01.TypeSystem;
 using Workforce.Labs.Week01.Runtime;
 using Workforce.Labs.Week01.Delegates;
+using Workforce.Labs.Week01.Collections;    
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -18,6 +19,9 @@ Section("W1.7 Event-handler leak"); EventLeakDemo.Run();
 Section("W1.8 ref / out"); RefOutDemo.Run();
 // ===== Week 1: Delegates =====
 Section("W1.9 Delegates and Events"); DelegatesDemo.Run();
+
+// ===== Week 1: Collections =====
+Section("W1.10 GetHashCode and Equals"); EqualityDemo.Run();
 
 // ===== DSA =====
 Section("DSA: Two Sum"); TwoSum.Run();
