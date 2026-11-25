@@ -41,3 +41,4 @@ Status: Open = needs revision · Closed = I can explain it in 30 sec · Later = 
 | 24 Nov | Delegates | Delegate = a variable that HOLDS a method (type-safe reference), not "a type-safe method" | Open |
 | 24 Nov | Events | Wording: say "can't use = to REPLACE or CLEAR the subscribers" (not "can't unsubscribe with ="); -= unsubscribing IS allowed. Why: protects subscribers + no fake notifications | Open |
 | 24 Nov | Closures | for-loop trap: all lambdas share ONE variable i → print its final value (3,3,3); fix: copy into a new local each iteration; foreach is safe since C# 5 | Open |
+| 25 Nov | DSA / Big-O | Two sizes: n words × k letters. Group Anagrams = O(n · k log k) time (sort each word), O(n · k) space (dictionary stores all words), not O(n)/O(1) | Open |
