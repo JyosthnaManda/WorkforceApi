@@ -10,18 +10,18 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 **Must-say words:** time vs space · O(1) constant · O(n) linear · O(n²) quadratic · total = cost per step × number of steps · time-space trade-off
 
-| Code shape | Time | Say it as |
-|---|---|---|
-| one step, whatever the size | O(1) | "O of 1", constant |
-| one loop over n | O(n) | "O of n", linear |
-| loop inside a loop | O(n²) | "O of n squared", quadratic |
+|Code shape|Time|Say it as|
+|-|-|-|
+|one step, whatever the size|O(1)|"O of 1", constant|
+|one loop over n|O(n)|"O of n", linear|
+|loop inside a loop|O(n²)|"O of n squared", quadratic|
 
-- **Space** = extra memory beyond the input. Only a few variables → O(1). A collection that can grow with n → O(n).
-- **Total = per-step cost × number of steps:** one O(1) dictionary lookup done n times = O(n), **not** O(1).
-- **Trade-off:** using extra memory (a Dictionary/HashSet) to save time, like a cache.
-- **Sorting = O(n log n).** log n = how many times you can halve n until 1 (1,000 → about 10), so n log n sits between O(n) and O(n²): for 1,000 items about 1,000 / 10,000 / 1,000,000 steps.
-- **Loops one AFTER another → ADD:** O(n) + O(n) = O(2n) = **O(n)**. **Loops one INSIDE another → MULTIPLY:** O(n × n) = **O(n²)**.
-- **Why constants are dropped:** Big-O is the growth category (does it scale?), not the exact step count. "Double it" test: input ×2 → O(n) work ×2, O(n²) work ×4. Interview phrasing: *"two passes, so O(2n), which simplifies to O(n), because Big-O ignores constant factors."*
+* **Space** = extra memory beyond the input. Only a few variables → O(1). A collection that can grow with n → O(n).
+* **Total = per-step cost × number of steps:** one O(1) dictionary lookup done n times = O(n), **not** O(1).
+* **Trade-off:** using extra memory (a Dictionary/HashSet) to save time, like a cache.
+* **Sorting = O(n log n).** log n = how many times you can halve n until 1 (1,000 → about 10), so n log n sits between O(n) and O(n²): for 1,000 items about 1,000 / 10,000 / 1,000,000 steps.
+* **Loops one AFTER another → ADD:** O(n) + O(n) = O(2n) = **O(n)**. **Loops one INSIDE another → MULTIPLY:** O(n × n) = **O(n²)**.
+* **Why constants are dropped:** Big-O is the growth category (does it scale?), not the exact step count. "Double it" test: input ×2 → O(n) work ×2, O(n²) work ×4. Interview phrasing: *"two passes, so O(2n), which simplifies to O(n), because Big-O ignores constant factors."*
 
 ---
 
@@ -29,28 +29,31 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 **When to use:** finding pairs, duplicates, or anything that needs "have I already seen X?" in one pass.
 
-| Collection | Stores | Use when |
-|---|---|---|
-| `HashSet<T>` | unique values only | you only need "seen or not" |
-| `Dictionary<K,V>` | key → value | you also need extra info, e.g. the index |
+|Collection|Stores|Use when|
+|-|-|-|
+|`HashSet<T>`|unique values only|you only need "seen or not"|
+|`Dictionary<K,V>`|key → value|you also need extra info, e.g. the index|
 
 **C# details:**
-- `HashSet.Add` returns **false** if the value is already there (no exception). `Contains` is O(1).
-- `Dictionary.Add` **throws** on a duplicate key. Use the indexer `dict[key] = value` (add or overwrite).
-- `TryGetValue(key, out var v)` = one lookup instead of `ContainsKey` + indexer (two lookups).
-- `List.Contains` is O(n): it checks one by one. HashSet/Dictionary lookups are O(1) on average.
+
+* `HashSet.Add` returns **false** if the value is already there (no exception). `Contains` is O(1).
+* `Dictionary.Add` **throws** on a duplicate key. Use the indexer `dict[key] = value` (add or overwrite).
+* `TryGetValue(key, out var v)` = one lookup instead of `ContainsKey` + indexer (two lookups).
+* `List.Contains` is O(n): it checks one by one. HashSet/Dictionary lookups are O(1) on average.
 
 ---
 
 ### Two Sum
+
 **Problem:** given numbers and a target, return the positions of the two numbers that add up to the target.
 `[2, 7, 11, 15]`, 9 → `[0, 1]`
 
-- **Brute force:** check every pair with two nested loops (`j = i + 1`). Time O(n²), space O(1).
-- **Optimal:** one pass with `Dictionary<int, int>` (number → index). For each number, `complement = target - num`; if seen, return `[seen[complement], i]`; otherwise `seen[num] = i`. Time O(n), space O(n).
-- **Edge case:** duplicates like `[1, 1, 5]`, 6 → use the indexer, not `Add`, or it throws.
+* **Brute force:** check every pair with two nested loops (`j = i + 1`). Time O(n²), space O(1).
+* **Optimal:** one pass with `Dictionary<int, int>` (number → index). For each number, `complement = target - num`; if seen, return `[seen[complement], i]`; otherwise `seen[num] = i`. Time O(n), space O(n).
+* **Edge case:** duplicates like `[1, 1, 5]`, 6 → use the indexer, not `Add`, or it throws.
 
 **45-sec answer:**
+
 > The brute force checks every pair with two nested loops: O(n²) time, O(1) space. To improve it, I walk through the array once and keep a dictionary of numbers I've seen, mapped to their index. For each number I calculate the complement I need and check whether it's already in the dictionary. Each lookup is O(1) on average, so the total is O(n) time, trading O(n) space for the speed. For duplicates I use the indexer instead of Add, so a repeated number doesn't throw.
 
 **Code:** `labs/Workforce.Labs/DSA/TwoSum.cs` (21 Nov) · `TwoSumPractice.cs` (re-solved from memory on 22 Nov)
@@ -58,14 +61,16 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 ---
 
 ### Contains Duplicate
+
 **Problem:** return true if any number appears more than once.
 `[1, 2, 3, 1]` → true · `[1, 2, 3, 4]` → false · `[]` → false
 
-- **Brute force:** compare every pair with two nested loops; return true on the first match. Time O(n²), space O(1).
-- **Optimal:** one pass with a `HashSet<int>`; if `seen.Add(num)` returns false, it was already seen → return true. Time O(n), space O(n).
-- **Don't** detect duplicates by catching an exception from `Dictionary.Add`: exceptions are slow and meant for errors.
+* **Brute force:** compare every pair with two nested loops; return true on the first match. Time O(n²), space O(1).
+* **Optimal:** one pass with a `HashSet<int>`; if `seen.Add(num)` returns false, it was already seen → return true. Time O(n), space O(n).
+* **Don't** detect duplicates by catching an exception from `Dictionary.Add`: exceptions are slow and meant for errors.
 
 **30-sec answer:**
+
 > The brute force compares every pair with two nested loops: O(n²) time, O(1) space. Better: I go through the array once with a HashSet. If Add returns false, the number was already seen, so I return true. That's O(n) time and O(n) space.
 
 **Code:** `labs/Workforce.Labs/DSA/ContainsDuplicate.cs`
@@ -81,14 +86,16 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 ---
 
 ### Valid Anagram
+
 **Problem:** return true if `t` uses exactly the same letters as `s`, the same number of times.
 `"listen"`, `"silent"` → true · `"rat"`, `"car"` → false · `"aab"`, `"abb"` → false
 
-- **Quick check first:** different lengths → false.
-- **Sorting:** `ToCharArray()`, `Array.Sort` both, compare with `new string(...)`. Time O(n log n), space O(n).
-- **Counting:** +1 for each letter of `s`, −1 (or remove at 0) for each letter of `t`; a missing letter or a count below 0 → false. Time O(n) (two loops one after another), space O(n); **only a–z → at most 26 keys → O(1)**.
+* **Quick check first:** different lengths → false.
+* **Sorting:** `ToCharArray()`, `Array.Sort` both, compare with `new string(...)`. Time O(n log n), space O(n).
+* **Counting:** +1 for each letter of `s`, −1 (or remove at 0) for each letter of `t`; a missing letter or a count below 0 → false. Time O(n) (two loops one after another), space O(n); **only a–z → at most 26 keys → O(1)**.
 
 **30-sec answer:**
+
 > First I check the lengths. The simple approach sorts both strings and compares them: O(n log n). Better, I count each letter of the first string in a dictionary and subtract for the second; if any count goes below zero, they're not anagrams. That's two passes, so O(n) time, and if the input is only lowercase letters the dictionary never has more than 26 keys, so space is effectively O(1).
 
 **Code:** `labs/Workforce.Labs/DSA/ValidAnagram.cs` (my own variant: remove a letter when its count reaches 0)
@@ -96,13 +103,41 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 ---
 
 ### First Unique Character in a String
+
 **Problem:** return the index of the first character that appears only once, or −1.
 `"leetcode"` → 0 · `"loveleetcode"` → 2 · `"aabb"` → −1
 
-- **Brute force:** for each i, check **all** other positions (`j != i`), not just `j > i`. Starting at `i + 1` misses repeats **before** i (e.g. `"aab"` would wrongly return 1). Time O(n²), space O(1).
-- **Optimal (two passes):** pass 1 counts every letter; pass 2 loops over the **string** (it keeps the order) and returns the first i with `counts[s[i]] == 1`. Time O(n), space O(1) for a–z (O(k) in general).
+* **Brute force:** for each i, check **all** other positions (`j != i`), not just `j > i`. Starting at `i + 1` misses repeats **before** i (e.g. `"aab"` would wrongly return 1). Time O(n²), space O(1).
+* **Optimal (two passes):** pass 1 counts every letter; pass 2 loops over the **string** (it keeps the order) and returns the first i with `counts[s[i]] == 1`. Time O(n), space O(1) for a–z (O(k) in general).
 
 **30-sec answer:**
+
 > The brute force compares each character with every other position, O(n²). Better: one pass to count each character in a dictionary, then a second pass over the string in order, returning the first index whose count is 1. Two passes, so O(n) time, and at most 26 keys for lowercase letters, so O(1) space.
 
 **Code:** `labs/Workforce.Labs/DSA/FirstUniqueChar.cs`
+
+---
+
+## Pattern 3: "Put similar things in the same box" (grouping with Dictionary<key, List<T>>)
+
+**When to use:** grouping items that share something: anagrams, employees by department, orders by status.
+
+**C# one-liner for grouping:** `var list = groups.GetValueOrDefault(key) ?? new List<string>(); list.Add(item); groups[key] = list;`
+
+---
+
+### Group Anagrams
+
+**Problem:** group words that are anagrams of each other.
+`["eat", "tea", "tan", "ate", "nat", "bat"]` → `[["eat","tea","ate"], ["tan","nat"], ["bat"]]`
+
+- **Key idea:** sort each word's letters to make a label: "eat", "tea", "ate" → `"aet"`. Same label = same group.
+- **Optimal:** `Dictionary<string, List<string>>` (sorted label → original words). For each word: `ToCharArray()`, `Array.Sort`, `new string(arr)` = label; add the word to that label's list. Return `groups.Values.ToList()`.
+- **Big-O (two sizes: n words, k letters each):** time **O(n · k log k)** (sort each of n words) · space **O(n · k)** (the dictionary stores every word).
+- **Gotcha:** don't say O(n) / O(1). Keep both n and k, and space is not O(1), because all words are stored.
+
+**30-sec answer:**
+
+> I use a dictionary where the key is the word with its letters sorted, so all anagrams get the same key. For each word I sort its letters, find or create the list for that key, and add the word. Sorting one word costs k log k, done for n words, so O(n · k log k) time; the dictionary stores all the words, so O(n · k) space.
+
+**Code:** `labs/Workforce.Labs/DSA/GroupAnagrams.cs`
