@@ -26,6 +26,12 @@ namespace Workforce.Labs.DSA
             Console.WriteLine($"IsAnagramCount  rat/car → {IsAnagramCount("rat", "car")}");//False
             Console.WriteLine($"IsAnagramCount  ab/abc → {IsAnagramCount("ab", "abc")}"); //False
             Console.WriteLine($"IsAnagramCount  aab/abb → {IsAnagramCount("aab", "abb")}"); //False
+
+            Console.WriteLine("GroupAnagrams [eat,tea,tan,ate,nat,bat]:");
+            foreach (var group in GroupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
+                Console.WriteLine($"  Group: {string.Join(", ", group)}");
+
+            Console.WriteLine($"GroupAnagrams [] → {GroupAnagrams([]).Count} groups");   // 0 groups
         }
 
         public static int[] TwoSumBrute(int[] nums, int target) // Time O(n2) Space O(1)
@@ -78,7 +84,7 @@ namespace Workforce.Labs.DSA
             return ss1 == tt1;
         }
 
-
+        
         public static bool IsAnagramCount(string S, string T) //Time : O(n) , Space: O(n)
         {
             if (S.Length != T.Length)
@@ -95,6 +101,25 @@ namespace Workforce.Labs.DSA
             }
 
             return true;
+        }
+
+        // Group Anagrams: group words that are anagrams of each other.
+        // ["eat","tea","tan","ate","nat","bat"] → [["eat","tea","ate"], ["tan","nat"], ["bat"]]
+        public static List<List<String>> GroupAnagrams(string[] words) //Time : O(n. k log k); space O(n.k)
+        {
+            var dict = new Dictionary<string, List<string>>();
+            foreach(var word in words)
+            {
+                var ss = word.ToCharArray();
+                Array.Sort(ss);
+                var ss1 = new string(ss);
+
+                var list = dict.GetValueOrDefault(ss1) ?? new List<string>();
+                list.Add(word);
+
+                dict[ss1] = list;
+            }
+            return dict.Values.ToList();
         }
     }
 }
