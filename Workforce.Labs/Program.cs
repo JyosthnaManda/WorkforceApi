@@ -30,6 +30,7 @@ Section("DSA: Contains Duplicate"); ContainsDuplicate.Run();
 Section("DSA: Valid Anagram"); ValidAnagram.Run();
 Section("DSA: First Unique Character"); FirstUniqueChar.Run();
 Section("DSA: Group Anagrams"); GroupAnagrams.Run();
+Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
 
 static void Section(string title)
 {
