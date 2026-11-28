@@ -54,3 +54,6 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 27 Nov | JIT | First call slower: JIT compiles the method's IL to machine code on first call, then keeps it in memory, so the second call reuses it ("warm-up") | Open |
 | 27 Nov | GC | Two objects pointing only to each other = GARBAGE: GC asks "reachable from a root?", not "does anything point to it?" (cycles are collected) | Open |
 | 27 Nov | GC | ASP.NET Core default = SERVER GC (heap + GC thread per core, throughput). Background GC = Gen 2 collected while the app runs (different feature) | Open |
+| 28 Nov | Collections | In-memory Queue on restart: ALL pending jobs are LOST (lives in RAM), not just the order. Fix: DURABLE queue (Azure Service Bus: stored until processed, survives restarts, retries) | Open |
+| 28 Nov | Equals/GetHashCode | Two DIFFERENT objects with the same hash = COLLISION: same bucket, Equals says different, both kept. Works, just slower; all colliding (hash always 0) → O(n) lookups | Open |
+| 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Open |

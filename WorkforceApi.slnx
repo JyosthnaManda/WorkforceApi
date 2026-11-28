@@ -1,3 +1,7 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Workforce.Api/Workforce.Api.csproj" />
+    <Project Path="src/Workforce.Domain/Workforce.Domain.csproj" />
+  </Folder>
   <Project Path="Workforce.Labs/Workforce.Labs.csproj" />
 </Solution>
