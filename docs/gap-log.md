@@ -7,14 +7,14 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 |------|-------|-------------------------|--------|
 | 20 Nov | Memory | Struct fields inside a class live on the heap, not the stack | Closed |
 | 20 Nov | Boxing | Unboxing must be to the exact type: (long)boxed fails, (long)(int)boxed works | Closed |
-| 20 Nov | Boxing | Why it matters: GC pressure in hot paths + lost changes with mutable structs | Fixed |
+| 20 Nov | Boxing | Why it matters: GC pressure in hot paths + lost changes with mutable structs | Open |
 | 20 Nov | in / readonly struct | Why the compiler makes a hidden (defensive) copy with in + a normal struct | Fixed |
 | 20 Nov | ref / out | ref works on the caller's variable (no object involved); out MUST be assigned by the method; example: int.TryParse | Fixed |
 | 20 Nov | Records | with makes a shallow copy: a List property is shared between both records | Fixed |
 | 20 Nov | Records | Plain record struct is mutable; use readonly record struct | Closed |
 | 20 Nov | Records | Two records with same values are "equal", not "the same object" (ReferenceEquals is False) | Closed |
 | 20 Nov | Records | Record == compares each property with its own Equals; List<T> uses reference equality, so records holding separate lists are not equal | Closed |
-| 20 Nov | Interview answers | Structure: what it is → key difference → why it matters → when to use; give the concrete value first, then the reason | Open |
+| 20 Nov | Interview answers | Structure: what it is → key difference → why it matters → when to use; give the concrete value first, then the reason | Fixed |
 | 21 Nov | DSA / Big-O | Total complexity = cost per step × number of steps (one O(1) lookup × n = O(n), not O(1)) | Closed |
 | 21 Nov | DSA / C# | Dictionary.Add throws on duplicate key; use seen[key] = value (add or overwrite) | Open |
 | 21 Nov | DSA / C# | TryGetValue does one lookup instead of ContainsKey + indexer (two lookups) | Open |
@@ -48,17 +48,13 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 26 Nov | SQL | Temp table vs CTE: used both but forgot the difference | Later |
 | 26 Nov | Collections | Said HashSet.Contains is O(1)... List.Contains is O(n) | Closed |
 | 26 Nov | Equals/GetHashCode | Couldn't finish the chain: wrong bucket → key not found / HashSet duplicates | Closed |
-| 27 Nov | Value vs reference | string is a REFERENCE type that behaves like a value (immutable; == compares text because it overrides Equals/==). Array element = real memory location, so arr[0].Hours = 5 works | Open |
+| 27 Nov | Value vs reference | string is a REFERENCE type that behaves like a value (immutable; == compares text because it overrides Equals/==). Array element = real memory location, so arr[0].Hours = 5 works | Fixed |
 | 27 Nov | Boxing | Struct via interface: the interface holds a boxed COPY, so AddHour() changes the box (2) and the original stays 0. Hidden boxing: ArrayList, struct → interface, object parameters | Open |
 | 27 Nov | Records | Shallow copy fix: give the new record its own list: with { Members = new List<string>(team1.Members) }. readonly record struct does NOT fix a shared list | Open |
 | 27 Nov | JIT | First call slower: JIT compiles the method's IL to machine code on first call, then keeps it in memory, so the second call reuses it ("warm-up") | Open |
-| 27 Nov | GC | Two objects pointing only to each other = GARBAGE: GC asks "reachable from a root?", not "does anything point to it?" (cycles are collected) | Open |
+| 27 Nov | GC | Two objects pointing only to each other = GARBAGE: GC asks "reachable from a root?", not "does anything point to it?" (cycles are collected) | Fixed |
 | 27 Nov | GC | ASP.NET Core default = SERVER GC (heap + GC thread per core, throughput). Background GC = Gen 2 collected while the app runs (different feature) | Open |
-| 28 Nov | Collections | In-memory Queue on restart: ALL pending jobs are LOST (lives in RAM), not just the order. Fix: DURABLE queue (Azure Service Bus: stored until processed, survives restarts, retries) | Open |
-| 28 Nov | Equals/GetHashCode | Two DIFFERENT objects with the same hash = COLLISION: same bucket, Equals says different, both kept. Works, just slower; all colliding (hash always 0) → O(n) lookups | Open |
-| 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Open |
 | 28 Nov | Collections | In-memory Queue on restart: ALL pending jobs are LOST (lives in RAM), not just the order. Fix: DURABLE queue (Azure Service Bus: stored until processed, survives restarts, retries) | Fixed |
 | 28 Nov | Equals/GetHashCode | Two DIFFERENT objects with the same hash = COLLISION: same bucket, Equals says different, both kept. Works, just slower; all colliding (hash always 0) → O(n) lookups | Open |
 | 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Open |
 | 28 Nov | DSA / Big-O | Brute force (nested loops, no collection) = O(1) SPACE, not O(n). Space grows only when you STORE things (Dictionary/HashSet/List) | Open |
-
