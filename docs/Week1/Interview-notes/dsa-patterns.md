@@ -56,7 +56,7 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 > The brute force checks every pair with two nested loops: O(n²) time, O(1) space. To improve it, I walk through the array once and keep a dictionary of numbers I've seen, mapped to their index. For each number I calculate the complement I need and check whether it's already in the dictionary. Each lookup is O(1) on average, so the total is O(n) time, trading O(n) space for the speed. For duplicates I use the indexer instead of Add, so a repeated number doesn't throw.
 
-**Code:** `labs/Workforce.Labs/DSA/TwoSum.cs` (21 Nov) · `TwoSumPractice.cs` (re-solved from memory on 22 Nov)
+**Code:** `Workforce.Labs/DSA/TwoSum.cs` (21 Nov) · `TwoSumPractice.cs` (re-solved from memory on 22 Nov)
 
 ---
 
@@ -73,7 +73,7 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 > The brute force compares every pair with two nested loops: O(n²) time, O(1) space. Better: I go through the array once with a HashSet. If Add returns false, the number was already seen, so I return true. That's O(n) time and O(n) space.
 
-**Code:** `labs/Workforce.Labs/DSA/ContainsDuplicate.cs`
+**Code:** `Workforce.Labs/DSA/ContainsDuplicate.cs`
 
 ---
 
@@ -98,7 +98,7 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 > First I check the lengths. The simple approach sorts both strings and compares them: O(n log n). Better, I count each letter of the first string in a dictionary and subtract for the second; if any count goes below zero, they're not anagrams. That's two passes, so O(n) time, and if the input is only lowercase letters the dictionary never has more than 26 keys, so space is effectively O(1).
 
-**Code:** `labs/Workforce.Labs/DSA/ValidAnagram.cs` (my own variant: remove a letter when its count reaches 0)
+**Code:** `Workforce.Labs/DSA/ValidAnagram.cs` (my own variant: remove a letter when its count reaches 0)
 
 ---
 
@@ -114,7 +114,7 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 > The brute force compares each character with every other position, O(n²). Better: one pass to count each character in a dictionary, then a second pass over the string in order, returning the first index whose count is 1. Two passes, so O(n) time, and at most 26 keys for lowercase letters, so O(1) space.
 
-**Code:** `labs/Workforce.Labs/DSA/FirstUniqueChar.cs`
+**Code:** `Workforce.Labs/DSA/FirstUniqueChar.cs`
 
 ---
 
@@ -140,4 +140,4 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 > I use a dictionary where the key is the word with its letters sorted, so all anagrams get the same key. For each word I sort its letters, find or create the list for that key, and add the word. Sorting one word costs k log k, done for n words, so O(n · k log k) time; the dictionary stores all the words, so O(n · k) space.
 
-**Code:** `labs/Workforce.Labs/DSA/GroupAnagrams.cs`
+**Code:** `Workforce.Labs/DSA/GroupAnagrams.cs`

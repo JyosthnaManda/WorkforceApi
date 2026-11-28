@@ -100,42 +100,48 @@ C# → (Roslyn compiler, at build) → IL in a .dll → (CLR loads it at run tim
 - In a healthy app, Gen0 count >> Gen1 >> Gen2 (e.g. 500 / 50 / 2). Counts close together = too many full collections (warning sign).
 - **Never call `GC.Collect()` in production.** Only in demos.
 
-**Demo (W1.6):** `labs/Workforce.Labs/Week01/Runtime/GcDemo.cs`
+**Demo (W1.6):** `Workforce.Labs/Week01/Runtime/GcDemo.cs`
 Showed: Gen 0 → 1 → 2 promotion · `byte[100,000]` goes straight to Gen 2 (LOH) · memory 467 KB → 10,765 KB with garbage → back to 467 KB after a full collection · Gen0 = Gen1 = Gen2 = 5 because all collections were forced full ones.
 
 **30-sec answer:**
 > The GC is .NET's automatic memory management: it frees objects that are no longer reachable. It starts from the roots, local variables and static fields, and follows every reference; anything it can't reach is garbage. A collection marks the reachable objects, sweeps the rest and compacts the survivors. Because most objects die young, the heap is split into generations: Gen 0 is collected often and cheaply, survivors are promoted to Gen 1 and Gen 2, and Gen 2 is collected rarely as a full collection. Objects of 85 KB or more go to the large object heap. A common pitfall is a static collection that keeps growing: it stays reachable, so it's a leak the GC can't fix.
 
-**Skipped for now (gap log if needed):** GC tuning settings, concurrent/background GC, finalizer internals, WeakReference. Leak patterns and IDisposable are Day 4.
+**Skipped for now (gap log if needed):** GC tuning settings, concurrent/background GC, finalizer internals, WeakReference. Leak patterns and IDisposable: see section 4.
 
 ---
 
-## 4. IDisposable, using and memory leaks
+## 4. IDisposable, using, finalizers and memory leaks
 
-**One line:** The GC manages memory only; IDisposable + using release other resources (files, connections) right away, and leaks happen when something long-lived keeps a reference to something that should have died.
+**One line:** `IDisposable` releases resources the GC doesn't handle on time (connections, files, sockets); `using` makes sure `Dispose()` runs, even on an exception. A .NET memory leak is our code still holding a reference, so the object stays reachable.
 
-**Must-say words:** unmanaged resources · IDisposable declares Dispose · using = try/finally · even on exception · avoid finalizers · static / events / closures · publisher holds subscriber · unsubscribe in Dispose · bounded cache with expiry
+**Must-say words:** unmanaged resources · IDisposable only declares · `using` calls · try/finally · even on exception · timing (GC runs for memory, not connections) · reachable · publisher holds subscriber · `-=` in Dispose
+
+**Analogy:** a library book. The GC is a cleaner who collects books only when the shelf is full, but other people need the book now, so you return it yourself as soon as you're done. `Dispose()` = returning the book.
 
 **Key points:**
-- The GC runs only when memory is needed, so it can't be trusted to close connections or files in time.
-- **IDisposable** only declares a `Dispose()` method; it calls nothing by itself.
-- **using** calls `Dispose()` at the end of the block, even if an exception is thrown (the compiler generates try/finally).
-- A class needs IDisposable only when it **owns** a disposable resource in a **field** used by several methods. A resource used inside one method just needs `using` there.
-- **Finalizers:** avoid them. They run at an unpredictable time and make objects survive an extra collection (more GC pressure).
-- In ASP.NET Core, the DI container disposes services at the end of their lifetime.
+- `IDisposable` only **declares** `Dispose()`; it calls nothing by itself.
+- `using` **calls** it: the compiler turns `using` into **try/finally**, so `Dispose()` runs **even if an exception is thrown**.
+- Why not wait for the GC? The GC runs when **memory** is needed, not when **connections** run out, so the connection pool can be exhausted long before a collection.
+- A class should implement `IDisposable` when it **owns** a disposable resource in a **field** used across several methods.
+- **Finalizer** (`~ClassName()`): a last-chance cleanup the GC runs at an unknown time. It makes collection slower (the object survives an extra GC). Only needed when a class directly holds an unmanaged handle; normally use `Dispose()` and call `GC.SuppressFinalize(this)` inside it.
 
-| Leak | Who holds the reference | Fix |
+**The 3 leak patterns:**
+
+| Pattern | What happens | Fix |
 |---|---|---|
-| Static collection | a static field (a root) | bounded cache with expiry (e.g. MemoryCache) |
-| Event handler | the long-lived **publisher**, via `+=` | unsubscribe with `-=`, often in Dispose |
-| Closure | a lambda attached to something long-lived | capture only what's needed; unsubscribe |
+| Static collection keeps growing | A static field is a root, so everything in it stays reachable forever | Remove old items, size limit, cache with expiry |
+| Event never unsubscribed | `publisher.Event += subscriber.Handler` → the **publisher holds the subscriber**; a long-lived publisher keeps it alive | `-=` to unsubscribe, usually in `Dispose()` |
+| Closure capture | A long-lived lambda captures a variable and keeps its object alive | Don't capture large objects in long-lived lambdas |
 
 **Gotchas:**
-- Direction: the **publisher** holds the **subscriber**, not the other way round.
-- In Debug builds, the last loop variable stays alive until the method ends (the demo showed 1 instead of 0).
-- Production signs: memory climbs and never comes back down after a GC, Gen 2 keeps growing → confirm with dotnet-counters or a memory dump.
+- Direction matters: the **publisher** (long-lived) holds the **subscriber** (short-lived), not the other way round.
+- "Leak" in .NET ≠ "the GC failed". The GC works correctly; our code keeps the object **reachable**.
+- To find leaks: compare memory snapshots and look for object counts that keep growing.
+
+**Interview question:** "What is IDisposable and why do we need it if .NET has a garbage collector?"
+**Also asked as:** "What does the using statement do?" · "What happens to Dispose if an exception is thrown?" · "What's the difference between Dispose and a finalizer?" · "Can a .NET app have memory leaks? Give examples." · "How would you find a memory leak in production?"
 
 **30-sec answer:**
-> In .NET, a memory leak happens when a long-lived object keeps a reference to something that should have died, so the GC can't collect it because it's still reachable. The three common causes are static collections that keep growing, fixed with a bounded cache; event handlers that are never unsubscribed, because the publisher holds every subscriber, fixed by unsubscribing in Dispose; and closures that capture more than they need. In production you'd see memory climb and never come back down after a GC.
+> IDisposable is for objects that hold unmanaged resources like database connections or files. It only declares a Dispose method; the using statement is what calls it. The compiler turns using into try/finally, so Dispose runs even if an exception is thrown. We can't rely on the GC because it runs when memory is needed, not when connections run out. Memory leaks in .NET happen when our code still holds a reference: a static collection that keeps growing, an event subscription never removed, because the publisher holds the subscriber, or a closure capturing a large object. The fixes are to unsubscribe with minus-equals in Dispose, limit caches, and avoid those captures.
 
-**Demo (W1.7):** `labs/Workforce.Labs/Week01/Runtime/EventLeakDemo.cs`. Without unsubscribe: 1,000 screens alive and 1,000 subscribers; with using + Dispose: 0 subscribers (1 alive in Debug).
+**Demo (W1.7):** `Workforce.Labs/Week01/Runtime/EventLeakDemo.cs`
