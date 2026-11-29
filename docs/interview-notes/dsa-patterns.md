@@ -12,11 +12,14 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 |Code shape|Time|Say it as|
 |-|-|-|
-|one step, whatever the size|O(1)|"O of 1", constant|
+|one step, whatever the size (`list[0]`, `dict[key]`)|O(1)|"O of 1", constant|
+|cut in half each step (binary search on SORTED data, DB index)|O(log n)|"O of log n": 1,000 → ~10 steps, 10 lakh → ~20|
 |one loop over n|O(n)|"O of n", linear|
 |loop inside a loop|O(n²)|"O of n squared", quadratic|
 
-* **Space** = extra memory beyond the input. Only a few variables → O(1). A collection that can grow with n → O(n).
+* **Order, fastest → slowest:** O(1) → O(log n) → O(n) → O(n log n) → O(n²).
+* **Space** = extra memory beyond the input. Ask: *"am I STORING things that grow?"* Only a few variables → O(1), **even with nested loops** (loops cost time, not space). A new List/Dictionary/HashSet that grows with n → O(n).
+* **Hidden loop:** `List.Contains` inside a loop = O(n²). Fix: load into a HashSet first → O(n).
 * **Total = per-step cost × number of steps:** one O(1) dictionary lookup done n times = O(n), **not** O(1).
 * **Trade-off:** using extra memory (a Dictionary/HashSet) to save time, like a cache.
 * **Sorting = O(n log n).** log n = how many times you can halve n until 1 (1,000 → about 10), so n log n sits between O(n) and O(n²): for 1,000 items about 1,000 / 10,000 / 1,000,000 steps.
@@ -50,11 +53,17 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 * **Brute force:** check every pair with two nested loops (`j = i + 1`). Time O(n²), space O(1).
 * **Optimal:** one pass with `Dictionary<int, int>` (number → index). For each number, `complement = target - num`; if seen, return `[seen[complement], i]`; otherwise `seen[num] = i`. Time O(n), space O(n).
-* **Edge case:** duplicates like `[1, 1, 5]`, 6 → use the indexer, not `Add`, or it throws.
+* **Order inside the loop: CHECK first, then ADD.** Found → return both indexes; not found → `seen[num] = i`. Checking first means a number can never pair with itself.
+* **Why Dictionary, not HashSet:** we need the index, so we store number → index.
+* **Edge cases:**
+  * `[3, 3]`, 6 → `[0, 1]`: at i = 0 the dictionary is empty, so the first 3 can't match itself.
+  * duplicates like `[1, 1, 5]`, 6 → use the indexer, not `Add`, or it throws.
+  * no pair → return an empty array.
+  * negative numbers → nothing special, it's just subtraction.
 
 **45-sec answer:**
 
-> The brute force checks every pair with two nested loops: O(n²) time, O(1) space. To improve it, I walk through the array once and keep a dictionary of numbers I've seen, mapped to their index. For each number I calculate the complement I need and check whether it's already in the dictionary. Each lookup is O(1) on average, so the total is O(n) time, trading O(n) space for the speed. For duplicates I use the indexer instead of Add, so a repeated number doesn't throw.
+> The brute force checks every pair with two nested loops: O(n²) time, O(1) space. To improve it, I walk through the array once and keep a dictionary of numbers I've seen, mapped to their index. For each number I calculate the complement I need and check whether it's already in the dictionary. Each lookup is O(1) on average, so the total is O(n) time, trading O(n) space for the speed. I check before adding, so a number never pairs with itself: 3 and 3 with target 6 works. For duplicates I use the indexer instead of Add, so a repeated number doesn't throw. If there's no pair, I return an empty array.
 
 **Code:** `Workforce.Labs/DSA/TwoSum.cs` (21 Nov) · `TwoSumPractice.cs` (re-solved from memory on 22 Nov)
 
@@ -131,10 +140,10 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 **Problem:** group words that are anagrams of each other.
 `["eat", "tea", "tan", "ate", "nat", "bat"]` → `[["eat","tea","ate"], ["tan","nat"], ["bat"]]`
 
-- **Key idea:** sort each word's letters to make a label: "eat", "tea", "ate" → `"aet"`. Same label = same group.
-- **Optimal:** `Dictionary<string, List<string>>` (sorted label → original words). For each word: `ToCharArray()`, `Array.Sort`, `new string(arr)` = label; add the word to that label's list. Return `groups.Values.ToList()`.
-- **Big-O (two sizes: n words, k letters each):** time **O(n · k log k)** (sort each of n words) · space **O(n · k)** (the dictionary stores every word).
-- **Gotcha:** don't say O(n) / O(1). Keep both n and k, and space is not O(1), because all words are stored.
+* **Key idea:** sort each word's letters to make a label: "eat", "tea", "ate" → `"aet"`. Same label = same group.
+* **Optimal:** `Dictionary<string, List<string>>` (sorted label → original words). For each word: `ToCharArray()`, `Array.Sort`, `new string(arr)` = label; add the word to that label's list. Return `groups.Values.ToList()`.
+* **Big-O (two sizes: n words, k letters each):** time **O(n · k log k)** (sort each of n words) · space **O(n · k)** (the dictionary stores every word).
+* **Gotcha:** don't say O(n) / O(1). Keep both n and k, and space is not O(1), because all words are stored.
 
 **30-sec answer:**
 

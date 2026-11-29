@@ -157,7 +157,7 @@ For "X vs Y?": **what they share → the key difference → when to use each.**
 
 > A delegate is a variable that holds a method. It's type-safe, so it only accepts methods with a matching signature, and we can pass a method around like data and call it later. An event is a protected delegate: outside code can only subscribe or unsubscribe with += and -=; it can't invoke the event or use = to replace or clear the subscribers, and only the owner class can raise it. That protects subscribers and stops fake notifications, like a fake salary-change email. A closure is a lambda that captures an outside variable itself, not its value.
 
-**Demo (W1.9):** `labs/Workforce.Labs/Week01/Delegates/DelegatesDemo.cs`. Func rule swap 55000 → 45000.0; closure 58000; for loop: Shift 3 ×3; with copy: Shift 0, 1, 2.
+**Demo (W1.9):** `Workforce.Labs/Week01/Delegates/DelegatesDemo.cs`. Func rule swap 55000 → 45000.0; closure 58000; for loop: Shift 3 ×3; with copy: Shift 0, 1, 2.
 
 
 ---
@@ -222,4 +222,4 @@ For "X vs Y?": **what they share → the key difference → when to use each.**
 **30-sec answer:**
 > A Dictionary uses GetHashCode to pick the bucket, then Equals to compare inside that bucket. If I override only Equals, two equal keys can get different hash codes, land in different buckets, and the lookup fails, or a HashSet keeps duplicates. So I always override both using the same fields, keep key fields immutable, or simply use a record, which generates both.
 
-**Demo (W1.10):** `labs/Workforce.Labs/Week01/Collections/EqualityDemo.cs`. No overrides → not found; Equals only → Equals True but not found, HashSet count 2; both overridden → found; record → found.
+**Demo (W1.10):** `Workforce.Labs/Week01/Collections/EqualityDemo.cs`. No overrides → not found; Equals only → Equals True but not found, HashSet count 2; both overridden → found; record → found.
