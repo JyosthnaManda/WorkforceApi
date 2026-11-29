@@ -2,7 +2,8 @@
 using Workforce.Labs.Week01.TypeSystem;
 using Workforce.Labs.Week01.Runtime;
 using Workforce.Labs.Week01.Delegates;
-using Workforce.Labs.Week01.Collections;    
+using Workforce.Labs.Week01.Collections;
+using Workforce.Labs.Week02.Linq; 
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -22,6 +23,9 @@ Section("W1.9 Delegates and Events"); DelegatesDemo.Run();
 
 // ===== Week 1: Collections =====
 Section("W1.10 GetHashCode and Equals"); EqualityDemo.Run();
+
+// ===== Week 2: LINQ =====
+Section("W2.1 Deferred execution"); DeferredExecutionDemo.Run();
 
 // ===== DSA =====
 Section("DSA: Two Sum"); TwoSum.Run();

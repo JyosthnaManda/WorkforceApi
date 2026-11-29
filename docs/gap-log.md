@@ -58,3 +58,4 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 28 Nov | Equals/GetHashCode | Two DIFFERENT objects with the same hash = COLLISION: same bucket, Equals says different, both kept. Works, just slower; all colliding (hash always 0) → O(n) lookups | Open |
 | 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Open |
 | 28 Nov | DSA / Big-O | Brute force (nested loops, no collection) = O(1) SPACE, not O(n). Space grows only when you STORE things (Dictionary/HashSet/List) | Open |
+| 29 Nov | LINQ / Deferred execution | Thought Where runs the query; actually Where only defines it. Count/First/ToList run it | Fixed |
