@@ -1,9 +1,10 @@
 ﻿using Workforce.Labs.DSA;
-using Workforce.Labs.Week01.TypeSystem;
-using Workforce.Labs.Week01.Runtime;
-using Workforce.Labs.Week01.Delegates;
 using Workforce.Labs.Week01.Collections;
-using Workforce.Labs.Week02.Linq; 
+using Workforce.Labs.Week01.Delegates;
+using Workforce.Labs.Week01.Runtime;
+using Workforce.Labs.Week01.TypeSystem;
+using Workforce.Labs.Week02.Linq;
+using Workforce.Labs.Week02.Async;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -26,6 +27,9 @@ Section("W1.10 GetHashCode and Equals"); EqualityDemo.Run();
 
 // ===== Week 2: LINQ =====
 Section("W2.1 Deferred execution"); DeferredExecutionDemo.Run();
+
+// ===== Week 2: Async =====
+Section("W2.2 async/await basics"); await AsyncBasicsDemo.RunAsync();
 
 // ===== DSA =====
 Section("DSA: Two Sum"); TwoSum.Run();

@@ -17,7 +17,7 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 20 Nov | Interview answers | Structure: what it is → key difference → why it matters → when to use; give the concrete value first, then the reason | Fixed |
 | 21 Nov | DSA / Big-O | Total complexity = cost per step × number of steps (one O(1) lookup × n = O(n), not O(1)) | Closed |
 | 21 Nov | DSA / C# | Dictionary.Add throws on duplicate key; use seen[key] = value (add or overwrite) | Open |
-| 21 Nov | DSA / C# | TryGetValue does one lookup instead of ContainsKey + indexer (two lookups) | Open |
+| 21 Nov | DSA / C# | TryGetValue does one lookup instead of ContainsKey + indexer (two lookups) | Fixed |
 | 21 Nov | DSA | Always test edge cases: duplicates, empty array, single element | Open |
 | 21 Nov | JIT | ReadyToRun and Native AOT (compiling ahead of time) | Later |
 | 22 Nov | Job descriptions | Front-end (Angular/React): not my skill. Prefer backend-focused roles. Review after 20 job descriptions | Later |
@@ -57,7 +57,9 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 28 Nov | Collections | In-memory Queue on restart: ALL pending jobs are LOST (lives in RAM), not just the order. Fix: DURABLE queue (Azure Service Bus: stored until processed, survives restarts, retries) | Fixed |
 | 28 Nov | Equals/GetHashCode | Two DIFFERENT objects with the same hash = COLLISION: same bucket, Equals says different, both kept. Works, just slower; all colliding (hash always 0) → O(n) lookups | Open |
 | 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Open |
-| 28 Nov | DSA / Big-O | Brute force (nested loops, no collection) = O(1) SPACE, not O(n). Space grows only when you STORE things (Dictionary/HashSet/List) | Open |
+| 28 Nov | DSA / Big-O | Brute force (nested loops, no collection) = O(1) SPACE, not O(n). Space grows only when you STORE things (Dictionary/HashSet/List) | Fixed |
 | 29 Nov | LINQ / Deferred execution | Thought Where runs the query; actually Where only defines it. Count/First/ToList run it | Fixed |
 | 29 Nov | LINQ / IQueryable | Mixed up where each step runs: before ToList() = database (SQL), after ToList() = C# memory | Fixed |
-| 29 Nov | DSA / Two Sum | Optimal steps: check complement FIRST → found = return both indexes; not found = add num→index. Dictionary (not HashSet) because we need the index | Open |
+| 29 Nov | DSA / Two Sum | Optimal steps: check complement FIRST → found = return both indexes; not found = add num→index. Dictionary (not HashSet) because we need the index | Fixed |
+| 29 Nov | DSA / Big-O | O(log n) = cut in half each step: 1,000 items ≈ 10 steps; binary search needs SORTED data | Fixed |
+| 29 Nov | DSA / Two Sum | Edge cases: CHECK before ADD, so a number never pairs with itself ([3,3], 6 → [0,1]); no pair → empty array; negatives need nothing special | Open |
