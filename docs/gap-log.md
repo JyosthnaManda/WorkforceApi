@@ -63,3 +63,4 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 29 Nov | DSA / Two Sum | Optimal steps: check complement FIRST → found = return both indexes; not found = add num→index. Dictionary (not HashSet) because we need the index | Fixed |
 | 29 Nov | DSA / Big-O | O(log n) = cut in half each step: 1,000 items ≈ 10 steps; binary search needs SORTED data | Fixed |
 | 29 Nov | DSA / Two Sum | Edge cases: CHECK before ADD, so a number never pairs with itself ([3,3], 6 → [0,1]); no pair → empty array; negatives need nothing special | Open |
+| 1 Dec | Transactions / Outbox | A DB transaction is all-or-nothing only inside the DB; it can't undo an email or an external call. Fix: outbox pattern (save "email to send" in the same transaction, background job sends it) | Later |

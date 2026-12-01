@@ -30,6 +30,7 @@ Section("W2.1 Deferred execution"); DeferredExecutionDemo.Run();
 
 // ===== Week 2: Async =====
 Section("W2.2 async/await basics"); await AsyncBasicsDemo.RunAsync();
+Section("W2.3 WhenAll + CancellationToken"); await WhenAllCancellationDemo.RunAsync();
 
 // ===== DSA =====
 Section("DSA: Two Sum"); TwoSum.Run();
