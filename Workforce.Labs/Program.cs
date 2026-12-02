@@ -32,7 +32,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //// ===== Week 2: Async =====
 //Section("W2.2 async/await basics"); await AsyncBasicsDemo.RunAsync();
 //Section("W2.3 WhenAll + CancellationToken"); await WhenAllCancellationDemo.RunAsync();
-Section("W2.4 Race condition: lock vs Interlocked"); await CounterDemo.RunAsync();
+//Section("W2.4 Race condition: lock vs Interlocked"); await CounterDemo.RunAsync();
 
 // ===== DSA =====
 //Section("DSA: Two Sum"); TwoSum.Run();
@@ -42,7 +42,7 @@ Section("W2.4 Race condition: lock vs Interlocked"); await CounterDemo.RunAsync(
 //Section("DSA: First Unique Character"); FirstUniqueChar.Run();
 //Section("DSA: Group Anagrams"); GroupAnagrams.Run();
 //Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
-
+Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
 static void Section(string title)
 {
     Console.WriteLine();
