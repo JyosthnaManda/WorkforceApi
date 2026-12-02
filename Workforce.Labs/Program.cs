@@ -3,43 +3,45 @@ using Workforce.Labs.Week01.Collections;
 using Workforce.Labs.Week01.Delegates;
 using Workforce.Labs.Week01.Runtime;
 using Workforce.Labs.Week01.TypeSystem;
-using Workforce.Labs.Week02.Linq;
 using Workforce.Labs.Week02.Async;
+using Workforce.Labs.Week02.Concurrency;
+using Workforce.Labs.Week02.Linq;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 // ===== Week 1: Type system =====
-Section("W1.1 Struct inside List<T>"); StructInListDemo.Run();
-Section("W1.2 Boxing copy"); BoxingDemo.Run();
-Section("W1.3 Mutable struct via interface"); InterfaceBoxingDemo.Run();
-Section("W1.4 Record vs class equality"); RecordEqualityDemo.Run();
-Section("W1.5 with + shallow copy"); ShallowCopyDemo.Run();
+//Section("W1.1 Struct inside List<T>"); StructInListDemo.Run();
+//Section("W1.2 Boxing copy"); BoxingDemo.Run();
+//Section("W1.3 Mutable struct via interface"); InterfaceBoxingDemo.Run();
+//Section("W1.4 Record vs class equality"); RecordEqualityDemo.Run();
+//Section("W1.5 with + shallow copy"); ShallowCopyDemo.Run();
 
-// ===== Week 1: Runtime =====
-Section("W1.6 GC in action"); GcDemo.Run();
-Section("W1.7 Event-handler leak"); EventLeakDemo.Run();
-Section("W1.8 ref / out"); RefOutDemo.Run();
-// ===== Week 1: Delegates =====
-Section("W1.9 Delegates and Events"); DelegatesDemo.Run();
+//// ===== Week 1: Runtime =====
+//Section("W1.6 GC in action"); GcDemo.Run();
+//Section("W1.7 Event-handler leak"); EventLeakDemo.Run();
+//Section("W1.8 ref / out"); RefOutDemo.Run();
+//// ===== Week 1: Delegates =====
+//Section("W1.9 Delegates and Events"); DelegatesDemo.Run();
 
-// ===== Week 1: Collections =====
-Section("W1.10 GetHashCode and Equals"); EqualityDemo.Run();
+//// ===== Week 1: Collections =====
+//Section("W1.10 GetHashCode and Equals"); EqualityDemo.Run();
 
-// ===== Week 2: LINQ =====
-Section("W2.1 Deferred execution"); DeferredExecutionDemo.Run();
+//// ===== Week 2: LINQ =====
+//Section("W2.1 Deferred execution"); DeferredExecutionDemo.Run();
 
-// ===== Week 2: Async =====
-Section("W2.2 async/await basics"); await AsyncBasicsDemo.RunAsync();
-Section("W2.3 WhenAll + CancellationToken"); await WhenAllCancellationDemo.RunAsync();
+//// ===== Week 2: Async =====
+//Section("W2.2 async/await basics"); await AsyncBasicsDemo.RunAsync();
+//Section("W2.3 WhenAll + CancellationToken"); await WhenAllCancellationDemo.RunAsync();
+Section("W2.4 Race condition: lock vs Interlocked"); await CounterDemo.RunAsync();
 
 // ===== DSA =====
-Section("DSA: Two Sum"); TwoSum.Run();
-Section("DSA: Two Sum (practice from memory)"); TwoSumPractice.Run();
-Section("DSA: Contains Duplicate"); ContainsDuplicate.Run();
-Section("DSA: Valid Anagram"); ValidAnagram.Run();
-Section("DSA: First Unique Character"); FirstUniqueChar.Run();
-Section("DSA: Group Anagrams"); GroupAnagrams.Run();
-Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
+//Section("DSA: Two Sum"); TwoSum.Run();
+//Section("DSA: Two Sum (practice from memory)"); TwoSumPractice.Run();
+//Section("DSA: Contains Duplicate"); ContainsDuplicate.Run();
+//Section("DSA: Valid Anagram"); ValidAnagram.Run();
+//Section("DSA: First Unique Character"); FirstUniqueChar.Run();
+//Section("DSA: Group Anagrams"); GroupAnagrams.Run();
+//Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
 
 static void Section(string title)
 {
