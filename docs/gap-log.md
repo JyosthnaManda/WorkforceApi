@@ -50,17 +50,22 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 26 Nov | Equals/GetHashCode | Couldn't finish the chain: wrong bucket → key not found / HashSet duplicates | Closed |
 | 27 Nov | Value vs reference | string is a REFERENCE type that behaves like a value (immutable; == compares text because it overrides Equals/==). Array element = real memory location, so arr[0].Hours = 5 works | Fixed |
 | 27 Nov | Boxing | Struct via interface: the interface holds a boxed COPY, so AddHour() changes the box (2) and the original stays 0. Hidden boxing: ArrayList, struct → interface, object parameters | Open |
-| 27 Nov | Records | Shallow copy fix: give the new record its own list: with { Members = new List<string>(team1.Members) }. readonly record struct does NOT fix a shared list | Open |
+| 27 Nov | Records | Shallow copy fix: give the new record its own list: with { Members = new List<string>(team1.Members) }. readonly record struct does NOT fix a shared list | Fixed |
 | 27 Nov | JIT | First call slower: JIT compiles the method's IL to machine code on first call, then keeps it in memory, so the second call reuses it ("warm-up") | Open |
 | 27 Nov | GC | Two objects pointing only to each other = GARBAGE: GC asks "reachable from a root?", not "does anything point to it?" (cycles are collected) | Fixed |
 | 27 Nov | GC | ASP.NET Core default = SERVER GC (heap + GC thread per core, throughput). Background GC = Gen 2 collected while the app runs (different feature) | Open |
 | 28 Nov | Collections | In-memory Queue on restart: ALL pending jobs are LOST (lives in RAM), not just the order. Fix: DURABLE queue (Azure Service Bus: stored until processed, survives restarts, retries) | Fixed |
 | 28 Nov | Equals/GetHashCode | Two DIFFERENT objects with the same hash = COLLISION: same bucket, Equals says different, both kept. Works, just slower; all colliding (hash always 0) → O(n) lookups | Open |
-| 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Open |
+| 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Fixed |
 | 28 Nov | DSA / Big-O | Brute force (nested loops, no collection) = O(1) SPACE, not O(n). Space grows only when you STORE things (Dictionary/HashSet/List) | Fixed |
 | 29 Nov | LINQ / Deferred execution | Thought Where runs the query; actually Where only defines it. Count/First/ToList run it | Fixed |
 | 29 Nov | LINQ / IQueryable | Mixed up where each step runs: before ToList() = database (SQL), after ToList() = C# memory | Fixed |
 | 29 Nov | DSA / Two Sum | Optimal steps: check complement FIRST → found = return both indexes; not found = add num→index. Dictionary (not HashSet) because we need the index | Fixed |
 | 29 Nov | DSA / Big-O | O(log n) = cut in half each step: 1,000 items ≈ 10 steps; binary search needs SORTED data | Fixed |
 | 29 Nov | DSA / Two Sum | Edge cases: CHECK before ADD, so a number never pairs with itself ([3,3], 6 → [0,1]); no pair → empty array; negatives need nothing special | Open |
+| 30 Nov | async/await | await does NOT make the DB call faster (3 sec stays 3 sec); it only FREES the thread while waiting, so the server handles more requests at once | Fixed |
+| 30 Nov | async/await | .Result / .Wait() BLOCK the thread (waiter stands at the kitchen door); await = thread free. Many blocked threads = thread starvation | Fixed |
 | 1 Dec | Transactions / Outbox | A DB transaction is all-or-nothing only inside the DB; it can't undo an email or an external call. Fix: outbox pattern (save "email to send" in the same transaction, background job sends it) | Later |
+| 1 Dec | async/await | async helps SCALABILITY (more requests with the same threads), not CPU performance; CPU-bound work gets no benefit | Fixed |
+| 1 Dec | CancellationToken | Missed the timeout line in the demo: CancellationTokenSource(1500 ms) stops a 5 s task at ~1.5 s. Whichever comes first wins: the work finishing or the token's timer | Fixed |
+| 1 Dec | DSA / Contains Duplicate | Swapped true/false: duplicate found → return TRUE (answer the method's name), all unique → false, [7,7,7] → true. Optimal: one pass, if (!seen.Add(num)) return true; O(n) time, O(n) space | Open |
