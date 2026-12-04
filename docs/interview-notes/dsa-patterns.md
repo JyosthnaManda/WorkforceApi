@@ -48,6 +48,8 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 ### Two Sum
 
+**What it asks (one line):** find the TWO numbers that add up to the target and return their positions.
+
 **Problem:** given numbers and a target, return the positions of the two numbers that add up to the target.
 `[2, 7, 11, 15]`, 9 → `[0, 1]`
 
@@ -70,6 +72,8 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 ---
 
 ### Contains Duplicate
+
+**What it asks (one line):** does any number appear more than once? Duplicate found → **true** (answer the method's name).
 
 **Problem:** return true if any number appears more than once.
 `[1, 2, 3, 1]` → true · `[1, 2, 3, 4]` → false · `[]` → false
@@ -96,6 +100,8 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 ### Valid Anagram
 
+**What it asks (one line):** are these TWO words made of the same letters, the same number of times? (listen / silent) → **count** letters.
+
 **Problem:** return true if `t` uses exactly the same letters as `s`, the same number of times.
 `"listen"`, `"silent"` → true · `"rat"`, `"car"` → false · `"aab"`, `"abb"` → false
 
@@ -112,6 +118,8 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 ---
 
 ### First Unique Character in a String
+
+**What it asks (one line):** the position of the first letter that appears only once, or −1.
 
 **Problem:** return the index of the first character that appears only once, or −1.
 `"leetcode"` → 0 · `"loveleetcode"` → 2 · `"aabb"` → −1
@@ -137,6 +145,10 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 ### Group Anagrams
 
+**What it asks (one line):** from a LIST of words, put the anagrams together → key = the word's letters **sorted** ("eat", "tea", "ate" → "aet").
+
+**Don't mix up:** Valid Anagram = 2 words, count letters · Group Anagrams = many words, sorted letters as the key.
+
 **Problem:** group words that are anagrams of each other.
 `["eat", "tea", "tan", "ate", "nat", "bat"]` → `[["eat","tea","ate"], ["tan","nat"], ["bat"]]`
 
@@ -150,3 +162,29 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 > I use a dictionary where the key is the word with its letters sorted, so all anagrams get the same key. For each word I sort its letters, find or create the list for that key, and add the word. Sorting one word costs k log k, done for n words, so O(n · k log k) time; the dictionary stores all the words, so O(n · k) space.
 
 **Code:** `Workforce.Labs/DSA/GroupAnagrams.cs`
+
+---
+
+## Pattern 4: "Two pointers" (one from each end, moving inwards)
+
+**When to use:** comparing or pairing items from both ends of a string or a sorted array: palindromes, reversing, pair sums on sorted data.
+
+**Shape:** `left = 0`, `right = n - 1`; `while (left < right)` compare, then **move both inwards** (`left++`, `right--`). Forgetting to move them = an **infinite loop**.
+
+---
+
+### Valid Palindrome
+
+**What it asks (one line):** does the string read the same forwards and backwards? ("madam" → true, "hello" → false)
+
+* **Simple:** reverse a copy and compare. Time O(n), space **O(n)** (stores the copy). Reversing ≠ sorting: no O(n log n) here.
+* **Two pointers:** compare `s[left]` and `s[right]`; different → false; same → `left++`, `right--`; the pointers meet → true. Time O(n), space **O(1)** (two indexes only). Stops early on the first mismatch.
+* **Edge cases:** "a" → true · "" → true · even length "abba" → the pointers cross, which is fine.
+* **Interview twist (next):** ignore spaces, punctuation and upper/lower case ("A man, a plan, a canal: Panama" → true).
+
+**30-sec answer:**
+
+> A palindrome reads the same forwards and backwards. The simple way is to reverse a copy and compare, which is O(n) time but O(n) space. Better, I use two pointers, one at each end: if the characters differ I return false; otherwise I move both inwards until they meet. That's O(n) time and O(1) space, and it stops early on the first mismatch.
+
+**Code:** `Workforce.Labs/DSA/ValidPalindrome.cs` (2 Dec, two pointers written from the steps)
+

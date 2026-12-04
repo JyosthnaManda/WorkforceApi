@@ -69,3 +69,12 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 1 Dec | async/await | async helps SCALABILITY (more requests with the same threads), not CPU performance; CPU-bound work gets no benefit | Fixed |
 | 1 Dec | CancellationToken | Missed the timeout line in the demo: CancellationTokenSource(1500 ms) stops a 5 s task at ~1.5 s. Whichever comes first wins: the work finishing or the token's timer | Fixed |
 | 1 Dec | DSA / Contains Duplicate | Swapped true/false: duplicate found → return TRUE (answer the method's name), all unique → false, [7,7,7] → true. Optimal: one pass, if (!seen.Add(num)) return true; O(n) time, O(n) space | Open |
+| 2 Dec | DSA / Valid Palindrome | Reversing ≠ sorting: reverse-and-compare is O(n) time, O(n) space (stores a copy); two pointers is O(n) time, O(1) space. Forgetting left++/right-- = infinite loop (left < right stays true) | Open |
+| 2 Dec | Concurrency | Race condition definition: two threads change the same data at the same time, so one update is lost (count++ = read, add, write) | Open |
+| 2 Dec | Concurrency | No await inside lock: a lock belongs to the thread that took it, but after await the code may continue on another thread (compile error). Use SemaphoreSlim(1,1) | Open |
+| 2 Dec | Concurrency | SemaphoreSlim: Release() in finally, because if an error skips it the place is lost forever; after N errors nobody gets in and the app hangs | Open |
+| 2 Dec | Deadlock | Fixes: same lock order (main), AVOID nested locks (not "use"), keep locks short, timeouts | Open |
+| 2 Dec | Exceptions | The exception BUBBLES UP (service → controller → middleware); AddExceptionHandler<T>() registers the class, app.UseExceptionHandler() adds the safety net | Open |
+| 2 Dec | Exceptions | ProblemDetails = standard JSON format for API errors (status, title, detail). Validation error → 400 with a safe message; unexpected DB error → 500 with a generic message | Open |
+| 2 Dec | DSA / Group Anagrams | Mixed up with Valid Anagram. Group Anagrams = a LIST of words, group the anagrams together; key = the word's letters sorted ("eat","tea","ate" → "aet"); Dictionary<string, List<string>> | Open |
+| 2 Dec | Job search / Tiers | Tier 1 = interviews are technical discussion + managerial with little or no DSA (EY GDS, HCLTech, Chubb), so experience and stories count most; Tier 2 product companies need DSA + system design | Open |
