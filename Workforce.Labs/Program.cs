@@ -7,6 +7,7 @@ using Workforce.Labs.Week02.Async;
 using Workforce.Labs.Week02.Concurrency;
 using Workforce.Labs.Week02.Linq;
 
+
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 // ===== Week 1: Type system =====
