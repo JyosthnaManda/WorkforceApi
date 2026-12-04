@@ -11,7 +11,7 @@ public class CorrelationIdMiddleware(RequestDelegate next, ILogger<CorrelationId
         context.TraceIdentifier = id;
         context.Response.Headers[Header] = id;
 
-        using (logger.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = id }))
+        using (logger.BeginScope("CorrelationId:{CorrelationId}", id))
         {
             await next(context);
         }

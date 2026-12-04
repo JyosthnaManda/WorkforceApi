@@ -6,6 +6,7 @@ using Workforce.Labs.Week01.TypeSystem;
 using Workforce.Labs.Week02.Async;
 using Workforce.Labs.Week02.Concurrency;
 using Workforce.Labs.Week02.Linq;
+using Workforce.Labs.Week02.Performance;
 
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
@@ -34,6 +35,8 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("W2.2 async/await basics"); await AsyncBasicsDemo.RunAsync();
 //Section("W2.3 WhenAll + CancellationToken"); await WhenAllCancellationDemo.RunAsync();
 //Section("W2.4 Race condition: lock vs Interlocked"); await CounterDemo.RunAsync();
+// ===== Week 2: Performance =====
+Section("W2.5 += vs StringBuilder"); StringBuildingDemo.Run();
 
 // ===== DSA =====
 //Section("DSA: Two Sum"); TwoSum.Run();
@@ -43,7 +46,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("DSA: First Unique Character"); FirstUniqueChar.Run();
 //Section("DSA: Group Anagrams"); GroupAnagrams.Run();
 //Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
-Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
+//Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
 static void Section(string title)
 {
     Console.WriteLine();

@@ -1,5 +1,7 @@
-using Workforce.Api.ErrorHandling;   // ← delete
-using Workforce.Api.Middleware;      // ← delete
+using Workforce.Api.ErrorHandling;   
+using Workforce.Api.Middleware;     
+using Workforce.Api.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Logging.AddSimpleConsole(o => o.IncludeScopes = true);   // shows the CorrelationId in console logs
+
+builder.Services.AddScoped<IEmployeeReportService, EmployeeReportService>();
 
 var app = builder.Build();
 
