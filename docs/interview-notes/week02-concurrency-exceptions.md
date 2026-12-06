@@ -124,7 +124,9 @@ The 30-sec answers are model answers: rewrite them in your own words.
 - *Team rule:* no empty catch blocks; `throw;` never `throw ex;`; no try/catch in controllers; one global handler; ProblemDetails for every error response.
 - *Production symptom:* errors with no useful logs → swallowed exceptions or `throw ex;`. Users or a security scan seeing SQL or stack traces → no global handler in Production.
 
-**Demo:** to build in the capstone (Workforce.Api): global exception handler + ProblemDetails.
+**Demo (capstone, 4 Dec):** `src/Workforce.Api/ErrorHandling/GlobalExceptionHandler.cs` + `Controllers/EmployeesController.cs`
+`GET api/employees/0` → 400 "Invalid request" · `GET api/employees/999` → 500 "Something went wrong" · both include `correlationId`.
+In .NET 8, a client that disconnects (OperationCanceledException) is handled by UseExceptionHandler itself (499, Debug log), so no extra code is needed in the handler.
 
 ---
 
@@ -143,7 +145,7 @@ The 30-sec answers are model answers: rewrite them in your own words.
         var id = context.Request.Headers["X-Correlation-ID"].FirstOrDefault() ?? Guid.NewGuid().ToString();
         context.TraceIdentifier = id;
         context.Response.Headers["X-Correlation-ID"] = id;
-        using (logger.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = id }))
+        using (logger.BeginScope("CorrelationId:{CorrelationId}", id))   // message template, not a Dictionary
             await next(context);
     }
 
@@ -156,6 +158,10 @@ The 30-sec answers are model answers: rewrite them in your own words.
 - Reuse the caller's ID so one request can be traced across several services (full distributed tracing: Week 10).
 - Order matters: the correlation middleware first, then UseExceptionHandler, so error logs still carry the ID.
 - Console logs show the scope only with `IncludeScopes = true`.
+- Use a message template in `BeginScope`; a Dictionary prints only its type name in the simple console.
+
+**Demo (capstone, 4 Dec):** `src/Workforce.Api/Middleware/CorrelationIdMiddleware.cs`
+Every log line shows `CorrelationId:<id>`; the response has the `X-Correlation-ID` header; the error JSON has `correlationId`.
 
 **Interview question:** "How do you trace a request across logs or services?"
 **Also asked as:** "What is a correlation ID?" · "How do you find the logs for one failing request?" · "How do you debug an error a user reports in production?"

@@ -12,7 +12,7 @@ public static class ValidPalindrome
         return s == new string(reversed);
     }
 
-    public static bool IsPalindrome(string s)
+    public static bool IsPalindrome(string s) // Time O(n), space O(1)
     {
         char[] reversed = s.ToCharArray();
 

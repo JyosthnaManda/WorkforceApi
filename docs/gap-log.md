@@ -78,3 +78,8 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 2 Dec | Exceptions | ProblemDetails = standard JSON format for API errors (status, title, detail). Validation error → 400 with a safe message; unexpected DB error → 500 with a generic message | Open |
 | 2 Dec | DSA / Group Anagrams | Mixed up with Valid Anagram. Group Anagrams = a LIST of words, group the anagrams together; key = the word's letters sorted ("eat","tea","ate" → "aet"); Dictionary<string, List<string>> | Open |
 | 2 Dec | Job search / Tiers | Tier 1 = interviews are technical discussion + managerial with little or no DSA (EY GDS, HCLTech, Chubb), so experience and stories count most; Tier 2 product companies need DSA + system design | Open |
+| 4 Dec | Exceptions | Validation error = 400 Bad Request (not 404; 404 = not found). ProblemDetails = standard JSON for API errors (status, title, detail) | Open |
+| 4 Dec | Interview answers | Answer-first: conclusion in the FIRST sentence, then the reason. Template: It is… → Because… → For example… Then stop | Open |
+| 4 Dec | Performance | BenchmarkDotNet warm-up: first calls are slower (JIT + tiered compilation), so warm-up keeps that out of the measurement. [MemoryDiagnoser] adds MEMORY allocated + GC collections (time is always measured) | Open |
+| 4 Dec | Performance | += in a loop is DRAMATICALLY slower, not "a little": each step copies all the text so far (20,000 iterations: 3,258 MB, 947 Gen 0 collections vs ~0 for StringBuilder) | Fixed |
+| 4 Dec | Capstone | Code structure: a method lives INSIDE a class (namespace → interface → class → method); read code before pasting (wrong project, copied comments) | Fixed |

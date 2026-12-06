@@ -1,6 +1,6 @@
 # Week 2: LINQ
 
-Revision notes. Before an interview, read the **Must-say words** and the **30-sec answer** of each section.
+Revision notes. Before an interview, read the **Must-say words**, the **30-sec answer** and the **Lead angle** of each section.
 The 30-sec answers are model answers: rewrite them in your own words.
 
 Answer structure for "What is X?": **what it is → how it works → why it matters → when to use it.**
@@ -47,6 +47,10 @@ For "X vs Y?": **what they share → the key difference → when to use each.**
 
 **30-sec answer:**
 > Deferred execution means a LINQ query doesn't run when you write it, only when you use the result. It's like a recipe card versus cooking the meal: Where and Select just write the recipe; foreach, ToList, Count or First actually cook it. Because it runs at that moment, it sees the latest data. The catch is that it runs again every time you use it, so using it twice on a database means two database calls. The fix is to call ToList() once and reuse that list. That's a snapshot, so later changes won't show up in it.
+
+**Lead angle:**
+- *Team rule:* repositories and services return finished lists (`List<T>` / `IReadOnlyList<T>`), not lazy `IEnumerable<T>`; turn on analyzer CA1851.
+- *Production symptom:* the same query shows up twice in the database logs for one request → a lazy query enumerated twice.
 
 **Demo (W2.1):** `Workforce.Labs/Week02/Linq/DeferredExecutionDemo.cs`
 Query written, then Kiran added → IT count **3** (query ran at `Count()`) · `ToList()` before Divya joined → photo count **3** · same query run again after Divya → live count **4**.
@@ -96,6 +100,10 @@ Query written, then Kiran added → IT count **3** (query ran at `Count()`) · `
 
 **30-sec answer:**
 > Both represent a query and both are deferred. The difference is where it runs. IEnumerable works in memory: the data is already in my app and the filter runs in C#. IQueryable is for databases: EF Core turns the Where, OrderBy and Select into SQL, so the database filters and only the matching rows come back. The common mistake is calling ToList() too early: everything after it runs in memory, so the whole table gets loaded. My rule: filter, select and page first, ToList last, and return finished lists from repositories.
+
+**Lead angle:**
+- *Team rule:* filter, Select and page before ToList(); no ToList()/AsEnumerable() in the middle of an EF query; check the generated SQL in code review for heavy queries.
+- *Production symptom:* an API fine in testing becomes slow with high memory as data grows → the whole table is being loaded (ToList too early).
 
 **Demo:** none yet (no database in the repo). Planned for Week 5 with EF Core: log the generated SQL for "Where before ToList" vs "ToList before Where".
 
