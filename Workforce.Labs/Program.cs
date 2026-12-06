@@ -36,7 +36,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("W2.3 WhenAll + CancellationToken"); await WhenAllCancellationDemo.RunAsync();
 //Section("W2.4 Race condition: lock vs Interlocked"); await CounterDemo.RunAsync();
 // ===== Week 2: Performance =====
-Section("W2.5 += vs StringBuilder"); StringBuildingDemo.Run();
+//Section("W2.5 += vs StringBuilder"); StringBuildingDemo.Run();
 
 // ===== DSA =====
 //Section("DSA: Two Sum"); TwoSum.Run();
@@ -47,6 +47,7 @@ Section("W2.5 += vs StringBuilder"); StringBuildingDemo.Run();
 //Section("DSA: Group Anagrams"); GroupAnagrams.Run();
 //Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
 //Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
+Section("DSA: Valid Palindrome V2"); ValidPalindromeV2.Run();
 static void Section(string title)
 {
     Console.WriteLine();

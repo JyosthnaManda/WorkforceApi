@@ -1,6 +1,4 @@
-﻿using System.Runtime.InteropServices;
-
-namespace Workforce.Labs.DSA;
+﻿namespace Workforce.Labs.DSA;
 
 public static class ValidPalindrome
 {
