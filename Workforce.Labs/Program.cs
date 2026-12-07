@@ -7,6 +7,7 @@ using Workforce.Labs.Week02.Async;
 using Workforce.Labs.Week02.Concurrency;
 using Workforce.Labs.Week02.Linq;
 using Workforce.Labs.Week02.Performance;
+using Workforce.Labs.Week03.ModernCSharp;
 
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
@@ -38,6 +39,10 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 // ===== Week 2: Performance =====
 //Section("W2.5 += vs StringBuilder"); StringBuildingDemo.Run();
 
+// ===== Week 3: Performance =====
+Section("W3.1 pattern matching"); PatternMatchingDemo.Run();
+
+
 // ===== DSA =====
 //Section("DSA: Two Sum"); TwoSum.Run();
 //Section("DSA: Two Sum (practice from memory)"); TwoSumPractice.Run();
@@ -47,7 +52,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("DSA: Group Anagrams"); GroupAnagrams.Run();
 //Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
 //Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
-Section("DSA: Valid Palindrome V2"); ValidPalindromeV2.Run();
+//Section("DSA: Valid Palindrome V2"); ValidPalindromeV2.Run();
 static void Section(string title)
 {
     Console.WriteLine();
