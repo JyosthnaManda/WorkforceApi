@@ -180,11 +180,24 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 * **Simple:** reverse a copy and compare. Time O(n), space **O(n)** (stores the copy). Reversing ≠ sorting: no O(n log n) here.
 * **Two pointers:** compare `s[left]` and `s[right]`; different → false; same → `left++`, `right--`; the pointers meet → true. Time O(n), space **O(1)** (two indexes only). Stops early on the first mismatch.
 * **Edge cases:** "a" → true · "" → true · even length "abba" → the pointers cross, which is fine.
-* **Interview twist (next):** ignore spaces, punctuation and upper/lower case ("A man, a plan, a canal: Panama" → true).
+* **Off-by-one trap:** `right = s.Length - 1` (the last index). `s.Length` → IndexOutOfRangeException on the first compare.
+* **Don't copy:** index the string directly (`s[left]`). `ToCharArray()` makes a copy = O(n) space.
+
+**Interview twist: ignore spaces, punctuation and case** (the LeetCode version)
+`"A man, a plan, a canal: Panama"` → true · `"race a car"` → false · `" "` → true
+
+* Same two pointers. Inside the main loop, **skip junk first**: `while (left < right && !char.IsLetterOrDigit(s[left])) left++;` and the same on the right with `right--`.
+* Then compare `char.ToLower(s[left]) != char.ToLower(s[right])` → false; otherwise move both in.
+* `char.IsLetterOrDigit` takes **one char** (`s[left]`), not the string.
+* Still **O(n) time** (each character is visited at most once, even with the inner skip loops) and **O(1) space**.
 
 **30-sec answer:**
 
 > A palindrome reads the same forwards and backwards. The simple way is to reverse a copy and compare, which is O(n) time but O(n) space. Better, I use two pointers, one at each end: if the characters differ I return false; otherwise I move both inwards until they meet. That's O(n) time and O(1) space, and it stops early on the first mismatch.
 
-**Code:** `Workforce.Labs/DSA/ValidPalindrome.cs` (2 Dec, two pointers written from the steps)
+**30-sec answer (twist):**
+
+> Same two pointers. Inside the loop, each pointer first skips anything that isn't a letter or digit, then I compare the two characters with ToLower. If they differ, return false; otherwise move both in. Still O(n) time, because each character is visited at most once, and O(1) space.
+
+**Code:** `Workforce.Labs/DSA/ValidPalindrome.cs` (2 Dec, two pointers written from the steps) · `ValidPalindromeV2.cs` (6 Dec, re-solved from a blank file + clean version `IsPalindromeClean`, 8 tests)
 

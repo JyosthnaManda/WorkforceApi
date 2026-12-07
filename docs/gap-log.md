@@ -58,12 +58,12 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 28 Nov | Equals/GetHashCode | Two DIFFERENT objects with the same hash = COLLISION: same bucket, Equals says different, both kept. Works, just slower; all colliding (hash always 0) → O(n) lookups | Open |
 | 28 Nov | Equals/GetHashCode | Changing a key's field after adding: its hash changes → Dictionary looks in the WRONG bucket → entry "lost" (ContainsKey false). Fix: immutable keys / record | Fixed |
 | 28 Nov | DSA / Big-O | Brute force (nested loops, no collection) = O(1) SPACE, not O(n). Space grows only when you STORE things (Dictionary/HashSet/List) | Fixed |
-| 29 Nov | LINQ / Deferred execution | Thought Where runs the query; actually Where only defines it. Count/First/ToList run it | Fixed |
-| 29 Nov | LINQ / IQueryable | Mixed up where each step runs: before ToList() = database (SQL), after ToList() = C# memory | Fixed |
+| 29 Nov | LINQ / Deferred execution | Thought Where runs the query; actually Where only defines it. Count/First/ToList run it | Closed |
+| 29 Nov | LINQ / IQueryable | Mixed up where each step runs: before ToList() = database (SQL), after ToList() = C# memory | Closed |
 | 29 Nov | DSA / Two Sum | Optimal steps: check complement FIRST → found = return both indexes; not found = add num→index. Dictionary (not HashSet) because we need the index | Fixed |
 | 29 Nov | DSA / Big-O | O(log n) = cut in half each step: 1,000 items ≈ 10 steps; binary search needs SORTED data | Fixed |
 | 29 Nov | DSA / Two Sum | Edge cases: CHECK before ADD, so a number never pairs with itself ([3,3], 6 → [0,1]); no pair → empty array; negatives need nothing special | Open |
-| 30 Nov | async/await | await does NOT make the DB call faster (3 sec stays 3 sec); it only FREES the thread while waiting, so the server handles more requests at once | Fixed |
+| 30 Nov | async/await | await does NOT make the DB call faster (3 sec stays 3 sec); it only FREES the thread while waiting, so the server handles more requests at once | Closed |
 | 30 Nov | async/await | .Result / .Wait() BLOCK the thread (waiter stands at the kitchen door); await = thread free. Many blocked threads = thread starvation | Fixed |
 | 1 Dec | Transactions / Outbox | A DB transaction is all-or-nothing only inside the DB; it can't undo an email or an external call. Fix: outbox pattern (save "email to send" in the same transaction, background job sends it) | Later |
 | 1 Dec | async/await | async helps SCALABILITY (more requests with the same threads), not CPU performance; CPU-bound work gets no benefit | Fixed |
@@ -83,3 +83,12 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 4 Dec | Performance | BenchmarkDotNet warm-up: first calls are slower (JIT + tiered compilation), so warm-up keeps that out of the measurement. [MemoryDiagnoser] adds MEMORY allocated + GC collections (time is always measured) | Open |
 | 4 Dec | Performance | += in a loop is DRAMATICALLY slower, not "a little": each step copies all the text so far (20,000 iterations: 3,258 MB, 947 Gen 0 collections vs ~0 for StringBuilder) | Fixed |
 | 4 Dec | Capstone | Code structure: a method lives INSIDE a class (namespace → interface → class → method); read code before pasting (wrong project, copied comments) | Fixed |
+| 6 Dec | LINQ / IQueryable | Repository returning IEnumerable over an EF query: the caller's Where runs in MEMORY, so the whole table is loaded, and the return type hides it. Team rule: repositories filter/Select/page inside, call ToList, return List<T> / IReadOnlyList<T> | Open |
+| 6 Dec | async/await | Task<Employee> = a PROMISE that an Employee will come later (food-counter token), not "a guarantee of the type"; await collects it without blocking | Open |
+| 6 Dec | async/await | Say ".Result / .Wait()", never "await", for the blocking calls. Production symptom of thread starvation: requests slow down or time out while CPU is LOW (~10%) | Open |
+| 6 Dec | Task.WhenAll | await one after another = SUM (2 + 1 + 0.5 = 3.5 s), because each call starts only after the previous one ends; WhenAll starts all together = the LONGEST call (~2 s). Give BOTH numbers | Open |
+| 6 Dec | Interview answers | Completeness: count how many things the question asks and answer each; before saying "done", re-read the task and tick every point (missed the second half of Q9; Run() didn't test the two-pointer method) | Open |
+| 6 Dec | DSA / Valid Palindrome | Off-by-one: right = s.Length - 1 (last index), not s.Length (IndexOutOfRangeException). ToCharArray() copies the string = O(n) space; index the string directly (s[left]) for O(1). The complexity comment must match the code | Open |
+| 6 Dec | DSA / Valid Palindrome (clean) | char.IsLetterOrDigit takes ONE char (s[left]), not the string. Inside the main loop: skip junk on the left (left++), skip junk on the right (right--), compare with char.ToLower; still O(n) time (each char visited at most once), O(1) space | Open |
+| 6 Dec | Pattern matching | o is int hours on a string: NOT a match → false, the if body is skipped, NO exception. Only a forced cast (int)o throws InvalidCastException | Open |
+| 6 Dec | Switch expression | Arms are checked top to bottom; FIRST match wins. _ first swallows everything (compile error CS8510); put the most specific arm first ({ Dept: "IT", Role: "Manager" } before { Dept: "IT" }) | Open |
