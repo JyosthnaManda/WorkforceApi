@@ -40,7 +40,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("W2.5 += vs StringBuilder"); StringBuildingDemo.Run();
 
 // ===== Week 3: Performance =====
-Section("W3.1 pattern matching"); PatternMatchingDemo.Run();
+//Section("W3.1 pattern matching"); PatternMatchingDemo.Run();
 
 
 // ===== DSA =====
@@ -53,6 +53,7 @@ Section("W3.1 pattern matching"); PatternMatchingDemo.Run();
 //Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
 //Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
 //Section("DSA: Valid Palindrome V2"); ValidPalindromeV2.Run();
+  Section("DSA: Reverse String"); ReverseString.Run();
 static void Section(string title)
 {
     Console.WriteLine();
