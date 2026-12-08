@@ -42,6 +42,9 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 // ===== Week 3: Performance =====
 //Section("W3.1 pattern matching"); PatternMatchingDemo.Run();
 
+// ===== Week 3: init / required / nullable =====
+Section("W3.2 init / required / nullable"); InitRequiredNullableDemo.Run();
+
 
 // ===== DSA =====
 //Section("DSA: Two Sum"); TwoSum.Run();
@@ -53,7 +56,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
 //Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
 //Section("DSA: Valid Palindrome V2"); ValidPalindromeV2.Run();
-  Section("DSA: Reverse String"); ReverseString.Run();
+// Section("DSA: Reverse String"); ReverseString.Run();
 static void Section(string title)
 {
     Console.WriteLine();
