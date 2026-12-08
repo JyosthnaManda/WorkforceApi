@@ -131,7 +131,7 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 > The brute force compares each character with every other position, O(n²). Better: one pass to count each character in a dictionary, then a second pass over the string in order, returning the first index whose count is 1. Two passes, so O(n) time, and at most 26 keys for lowercase letters, so O(1) space.
 
-**Code:** `Workforce.Labs/DSA/FirstUniqueChar.cs`
+**Code:** `Workforce.Labs/DSA/FirstUniqueChar.cs` · `FirstUniqueCharacterV2.cs` (8 Dec re-solve: brute force with `i != j` + optimal, no `ToCharArray()` copy)
 
 ---
 
@@ -161,7 +161,7 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 > I use a dictionary where the key is the word with its letters sorted, so all anagrams get the same key. For each word I sort its letters, find or create the list for that key, and add the word. Sorting one word costs k log k, done for n words, so O(n · k log k) time; the dictionary stores all the words, so O(n · k) space.
 
-**Code:** `Workforce.Labs/DSA/GroupAnagrams.cs`
+**Code:** `Workforce.Labs/DSA/GroupAnagrams.cs` · `GroupAnagramsV2.cs` (8 Dec re-solve: look up by the SORTED key, and `list.Add(word)`; edge cases `[""]` = 1 group, `[]` = 0)
 
 ---
 
@@ -201,3 +201,50 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 **Code:** `Workforce.Labs/DSA/ValidPalindrome.cs` (2 Dec, two pointers written from the steps) · `ValidPalindromeV2.cs` (6 Dec, re-solved from a blank file + clean version `IsPalindromeClean`, 8 tests)
 
+---
+
+### Reverse String
+
+**What it asks (one line):** reverse a `char[]` **in place** (same array, no new array).
+`['h','e','l','l','o']` → `['o','l','l','e','h']`
+
+* **Brute force:** copy backwards into a **new** array and **return** it. Time O(n), space **O(n)**. (`Array.Reverse` is a built-in, not the brute force; interviewers want your logic.)
+* **Two pointers:** `left = 0`, `right = s.Length - 1`; while `left < right` **swap**, then `left++`, `right--`. Time O(n), space **O(1)**.
+* **Swap:** `(s[left], s[right]) = (s[right], s[left]);` or a `temp` variable (the third cup).
+* **How many swaps?** n / 2, rounded down: "hello" = **2** (the middle letter never moves). Still O(n): constants are dropped.
+* **Edge cases:** `"a"` and an empty array → nothing to swap.
+
+**30-sec answer:**
+
+> The brute force copies the characters backwards into a new array: O(n) time and O(n) space. To do it in place, I use two pointers, one at each end, swap them and move both inwards until they meet. That's n over 2 swaps, so O(n) time, and O(1) space because I only use two indexes.
+
+**Code:** `Workforce.Labs/DSA/ReverseString.cs` (7 Dec, brute force + two pointers, 4 tests)
+
+---
+
+## Pattern 4b: "Two pointers, same direction" (read / write)
+
+**When to use:** rearranging or filtering an array **in place** while keeping the order: move zeros, remove duplicates from a sorted array, remove a value.
+
+**Shape:** `write = 0`; `read` walks through every item; when the item should stay → `nums[write] = nums[read]; write++`. Afterwards, everything before `write` is the kept part.
+
+**Analogy:** a bookshelf with gaps. Walk along the shelf (`read`); slide every real book to the next free spot from the left (`write`).
+
+---
+
+### Move Zeroes
+
+**What it asks (one line):** move all 0s to the **end**, keeping the other numbers in their **order**, **in place**.
+`[0, 1, 0, 3, 12]` → `[1, 3, 12, 0, 0]` · `[0, 0, 1]` → `[1, 0, 0]` · `[1, 2, 3]` → unchanged
+
+* **Brute force:** a new `List<int>`: add the non-zeros, then add zeros until it's as long as the input; return `ToArray()`. Time O(n), space **O(n)**.
+* **Optimal:** loop 1: every non-zero is copied to `nums[write]`, `write++`. Loop 2: from `write` to the end, set 0. Time O(n), space **O(1)**.
+* **Why O(n) with two loops:** one **after** the other → O(n) + O(n) = O(2n) = **O(n)**. Only nested loops multiply.
+* **Edge cases:** `[0]`, `[]`, no zeros at all.
+* **Testing in place:** print the array **before** calling the method, because it changes the same array; call a brute force that returns a new array **before** the in-place one.
+
+**30-sec answer:**
+
+> The brute force builds a new list with the non-zero numbers and then the zeros: O(n) time but O(n) space. In place, I use two pointers moving the same way: a read pointer goes through every number, and a write pointer marks where the next non-zero goes. Every non-zero is copied to the write position, then I fill the rest with zeros. Two loops one after another is still O(n) time, and O(1) space.
+
+**Code:** `Workforce.Labs/DSA/MoveZeroes.cs` (8 Dec, brute force + read/write pointers, 5 tests)
