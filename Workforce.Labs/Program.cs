@@ -43,7 +43,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("W3.1 pattern matching"); PatternMatchingDemo.Run();
 
 // ===== Week 3: init / required / nullable =====
-Section("W3.2 init / required / nullable"); InitRequiredNullableDemo.Run();
+//Section("W3.2 init / required / nullable"); InitRequiredNullableDemo.Run();
 
 
 // ===== DSA =====
@@ -57,6 +57,7 @@ Section("W3.2 init / required / nullable"); InitRequiredNullableDemo.Run();
 //Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
 //Section("DSA: Valid Palindrome V2"); ValidPalindromeV2.Run();
 // Section("DSA: Reverse String"); ReverseString.Run();
+ Section("DSA: Move Zeros"); MoveZeroes.Run();
 static void Section(string title)
 {
     Console.WriteLine();
