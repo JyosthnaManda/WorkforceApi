@@ -203,6 +203,32 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 ---
 
+### Two Sum II (sorted array)
+
+**What it asks (one line):** the array is **already sorted**; find the two numbers that add up to the target and return their positions, with **O(1) extra space**.
+`[2, 7, 11, 15]`, 9 → `[0, 1]` · `[2, 3, 4]`, 6 → `[0, 2]` · `[-1, 0]`, −1 → `[0, 1]` · `[1, 2, 3, 4]`, 10 → `[]`
+(LeetCode counts positions from 1; we use 0, like Two Sum.)
+
+| Approach | Time | Space | Note |
+|-|-|-|-|
+| Brute force: nested loops, `j = i + 1` | O(n²) | O(1) | checks every pair |
+| Dictionary (the Two Sum way): check complement FIRST, then add `num → index` | O(n) | O(n) | works even if not sorted |
+| **Two pointers from both ends** | **O(n)** | **O(1)** | only because the array is **sorted** |
+
+* **Two pointers:** `sum = nums[left] + nums[right]`; equal → return `[left, right]`; **too small → `left++`** (bigger number); **too big → `right--`** (smaller number). No pair when the pointers meet → empty array.
+* The last branch can be a plain `else`: not equal and not smaller means bigger.
+* **Analogy:** two people at opposite ends of a sorted price list looking for two items that total ₹9.
+* **Key interview line:** "Sorted input is the clue for two pointers instead of a dictionary."
+* **Re-solve slip (10 Dec):** in the dictionary version, don't forget the insertion `dict[nums[i]] = i` after the check.
+
+**30-sec answer:**
+
+> The brute force checks every pair, O(n²). The Two Sum way uses a dictionary of numbers seen, O(n) time but O(n) space. Because this array is sorted, I can do better on space: two pointers from both ends. If the sum is too small I move the left pointer up, if it's too big I move the right pointer down, and stop when it matches. That's O(n) time and O(1) space.
+
+**Code:** `Workforce.Labs/DSA/TwoSumSorted.cs` (10 Dec, all three approaches, 4 tests)
+
+---
+
 ### Reverse String
 
 **What it asks (one line):** reverse a `char[]` **in place** (same array, no new array).
