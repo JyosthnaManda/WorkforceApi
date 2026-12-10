@@ -20,6 +20,7 @@ builder.Services.AddScoped<IEmployeeReportService, EmployeeReportService>();
 var app = builder.Build();
 
 app.UseMiddleware<CorrelationIdMiddleware>();   // 1st: gives every request its ID
+app.UseMiddleware<RequestTimingMiddleware>();
 app.UseExceptionHandler();                      // 2nd: catches errors (logs then include the ID)
 
 // Configure the HTTP request pipeline.
