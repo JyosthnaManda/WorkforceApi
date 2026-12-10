@@ -56,12 +56,13 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("DSA: Two Sum Day 7 Resolve"); Day7Resolve.Run();
 //Section("DSA: Valid Palindrome"); ValidPalindrome.Run();
 //Section("DSA: Valid Palindrome V2"); ValidPalindromeV2.Run();
-// Section("DSA: Reverse String"); ReverseString.Run();
+//Section("DSA: Reverse String"); ReverseString.Run();
 //Section("DSA: Move Zeros"); MoveZeroes.Run();
 //Section("DSA: Group Anagrams V2"); GroupAnagramsV2.Run();
 //Section("DSA: First Unique Character V2"); FirstUniqueCharacterV2.Run();
-Section("DSA: Two Sum Sorted"); TwoSumSorted.Run();
-
+//Section("DSA: Two Sum Sorted"); TwoSumSorted.Run();
+//Section("DSA: Reverse String V2"); ReverseStringV2.Run();
+Section("DSA: Move Zeros V2"); MoveZeroesV2.Run();
 
 
 static void Section(string title)

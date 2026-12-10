@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using System.Reflection.Metadata;
 
 namespace Workforce.Api.Middleware
 {
