@@ -40,7 +40,7 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 24 Nov | Delegates | Delegate = a variable that HOLDS a method (type-safe reference), not "a type-safe method" | Closed |
 | 24 Nov | Closures | for-loop trap: all lambdas share ONE variable i → print its final value (3,3,3); fix: copy into a new local each iteration; foreach is safe since C# 5 | Fixed |
 | 25 Nov | Closures | Loop trap prints 3,3,3 (not 2): i++ makes i = 3, then 3 < 3 stops the loop; lambdas see that final value. Safe loop = foreach | Closed |
-| 25 Nov | DSA / Big-O | Two sizes: n words × k letters. Group Anagrams = O(n · k log k) time (sort each word), O(n · k) space (dictionary stores all words), not O(n)/O(1) | Open |
+| 25 Nov | DSA / Big-O | Two sizes: n words × k letters. Group Anagrams = O(n · k log k) time (sort each word), O(n · k) space (dictionary stores all words), not O(n)/O(1) | Fixed |
 | 25 Nov | Generics | List<int> vs ArrayList: 3 advantages = type safety at compile time, no casting, NO BOXING (ArrayList stores object → boxes ints) | Fixed |
 | 25 Nov | Collections | Repeated lookup by unique ID → Dictionary (O(1) each), not List (scans: O(n) each → O(n²) when repeated). Unique ID = perfect dictionary key | Closed |
 | 25 Nov | Collections | Stack = LIFO (last in, first out: plates, undo); Queue = FIFO (first in, first out: bank line, job processing) | Closed |
@@ -88,7 +88,7 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 6 Dec | async/await | Say ".Result / .Wait()", never "await", for the blocking calls. Production symptom of thread starvation: requests slow down or time out while CPU is LOW (~10%) | Open |
 | 6 Dec | Task.WhenAll | await one after another = SUM (2 + 1 + 0.5 = 3.5 s), because each call starts only after the previous one ends; WhenAll starts all together = the LONGEST call (~2 s). Give BOTH numbers | Open |
 | 6 Dec | Interview answers | Completeness: count how many things the question asks and answer each; before saying "done", re-read the task and tick every point (missed the second half of Q9; Run() didn't test the two-pointer method) | Open |
-| 6 Dec | DSA / Valid Palindrome | Off-by-one: right = s.Length - 1 (last index), not s.Length (IndexOutOfRangeException). ToCharArray() copies the string = O(n) space; index the string directly (s[left]) for O(1). The complexity comment must match the code | Fixed |
+| 6 Dec | DSA / Valid Palindrome | Off-by-one: right = s.Length - 1 (last index), not s.Length (IndexOutOfRangeException). ToCharArray() copies the string = O(n) space; index the string directly (s[left]) for O(1). The complexity comment must match the code | Open |
 | 6 Dec | DSA / Valid Palindrome (clean) | char.IsLetterOrDigit takes ONE char (s[left]), not the string. Inside the main loop: skip junk on the left (left++), skip junk on the right (right--), compare with char.ToLower; still O(n) time (each char visited at most once), O(1) space | Open |
 | 6 Dec | Pattern matching | o is int hours on a string: NOT a match → false, the if body is skipped, NO exception. Only a forced cast (int)o throws InvalidCastException | Fixed |
 | 6 Dec | Switch expression | Arms are checked top to bottom; FIRST match wins. _ first swallows everything (compile error CS8510); put the most specific arm first ({ Dept: "IT", Role: "Manager" } before { Dept: "IT" }) | Fixed |
@@ -100,3 +100,14 @@ Status: Open = needs revision · Fixed = explained correctly on a later day, re-
 | 7 Dec | Exceptions / IExceptionHandler | The class name is mine (GlobalExceptionHandler); IExceptionHandler and TryHandleAsync are fixed .NET names. The UseExceptionHandler middleware CALLS my TryHandleAsync (fire alarm dials the registered number); I never call it myself | Open |
 | 7 Dec | Correlation ID | Middleware runs IN ORDER: correlation middleware first, so the ID and logging scope exist when the exception handler logs the error; reversed → the error log has no correlation ID | Open |
 | 7 Dec | Performance | string.Join = a collection you already have + a separator (one call, no loop); not for "2 or 3 strings" (plain + or interpolation is fine there) | Open |
+| 8 Dec | init | "While creating" = inside the { } right after new (or the constructor); the next line is already too late (CS8852). init alone does NOT force a value: new Employee() compiles and Name stays null | Fixed |
+| 8 Dec | required | required = MUST fill at creation? · set / init = CAN change later? required + init for IDs (must fill, never change); required + set for Status/Location (must fill, can change). Constructor = positional (two strings swapped compiles = wrong data); required = named | Fixed |
+| 8 Dec | Nullable reference types | <Nullable>enable</Nullable> makes the compiler STRICTER (smoke detector on), not "allow null". string city = null → warning (CS8600); city.ToUpper() on a string? without a check → warning (CS8602). Warnings only: it still compiles and runs | Fixed |
+| 8 Dec | Pattern matching | _ => throw instead of _ => 0: a NEW subtype added later would be silently billed 0; throw fails loudly. Rates in config/DB, NOT a constant (a constant is still code → rebuild + redeploy) | Open |
+| 8 Dec | Interview answers | "What does this give?" → the VALUE first ("null", "Bangalore", "crashes"), then a one-line reason | Fixed |
+| 8 Dec | C# basics | A method can't have the same name as its class (CS0542). An in-place method returns void; a non-void method must return a value (CS0161) | Open |
+| 8 Dec | DSA / Group Anagrams | Re-solve bugs: look up with the SORTED key (dict.GetValueOrDefault(sorted)), not the original word, and list.Add(word) before storing; edge cases [""] = 1 group, [] = 0 | Open |
+| 8 Dec | DSA / ToCharArray | ToCharArray() makes a full copy = O(n) space; only READING characters → index the string directly (s[i]) for O(1). Use ToCharArray only to SORT or CHANGE characters (strings are immutable) | Open |
+| 9 Dec | Request lifecycle | MODEL BINDING turns the URL text "101" into int id (just before the action runs); HttpContext only CARRIES the request. HttpContext = Request AND Response (+ User, TraceIdentifier), travelling through the whole pipeline | Open |
+| 9 Dec | DSA / Move Zeroes | Roles: READ visits every number; WRITE marks where the next non-zero goes; afterwards fill zeros from WRITE to the end (not "using read") | Open |
+| 9 Dec | DSA / First Unique Character | Optimal space for a-z = O(1): the dictionary never has more than 26 keys, however long the string (O(k) in general), not O(n) | Open |

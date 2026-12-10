@@ -59,7 +59,10 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Section("DSA: Reverse String"); ReverseString.Run();
 //Section("DSA: Move Zeros"); MoveZeroes.Run();
 //Section("DSA: Group Anagrams V2"); GroupAnagramsV2.Run();
-Section("DSA: First Unique Character V2"); FirstUniqueCharacterV2.Run();
+//Section("DSA: First Unique Character V2"); FirstUniqueCharacterV2.Run();
+Section("DSA: Two Sum Sorted"); TwoSumSorted.Run();
+
+
 
 static void Section(string title)
 {
