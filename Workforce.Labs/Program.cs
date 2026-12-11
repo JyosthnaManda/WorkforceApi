@@ -62,7 +62,8 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("DSA: First Unique Character V2"); FirstUniqueCharacterV2.Run();
 //Section("DSA: Two Sum Sorted"); TwoSumSorted.Run();
 //Section("DSA: Reverse String V2"); ReverseStringV2.Run();
-Section("DSA: Move Zeros V2"); MoveZeroesV2.Run();
+//Section("DSA: Move Zeros V2"); MoveZeroesV2.Run();
+Section("DSA: Valid Parentheses"); ValidParentheses.Run();
 
 
 static void Section(string title)
