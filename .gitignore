@@ -360,4 +360,6 @@ MigrationBackup/
 .ionide/
 
 # Fody - auto-generated XML schema
-FodyWeavers.xsddocs/gap-log.md 
+FodyWeavers.xsd
+docs/gap-log.md 
+
