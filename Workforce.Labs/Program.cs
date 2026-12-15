@@ -65,7 +65,8 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("DSA: Move Zeros V2"); MoveZeroesV2.Run();
 //Section("DSA: Valid Parentheses"); ValidParentheses.Run();
 //Section("DSA: Best Time To Buy and Sell"); BestTimeToBuySell.Run();
-Section("DSA: Two Sum Sorted V2"); TwoSumSortedV2.Run();
+//Section("DSA: Two Sum Sorted V2"); TwoSumSortedV2.Run();
+Section("DSA: Max Average SubArray"); MaxAverageSubarray.Run();
 
 
 static void Section(string title)
