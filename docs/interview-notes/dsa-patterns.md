@@ -220,6 +220,7 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 * **Analogy:** two people at opposite ends of a sorted price list looking for two items that total ₹9.
 * **Key interview line:** "Sorted input is the clue for two pointers instead of a dictionary."
 * **Re-solve slip (10 Dec):** in the dictionary version, don't forget the insertion `dict[nums[i]] = i` after the check.
+* **Re-solve (15 Dec):** two-pointer version from a blank file, correct first time (`TwoSumSortedV2.cs`, LeetCode's 1-based positions: `left + 1, right + 1`; no pair → `Array.Empty<int>()`).
 
 **30-sec answer:**
 
@@ -274,3 +275,87 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 > The brute force builds a new list with the non-zero numbers and then the zeros: O(n) time but O(n) space. In place, I use two pointers moving the same way: a read pointer goes through every number, and a write pointer marks where the next non-zero goes. Every non-zero is copied to the write position, then I fill the rest with zeros. Two loops one after another is still O(n) time, and O(1) space.
 
 **Code:** `Workforce.Labs/DSA/MoveZeroes.cs` (8 Dec, brute force + read/write pointers, 5 tests)
+
+---
+
+## Pattern 5: "Last opened, first closed" (Stack)
+
+**When to use:** matching pairs where the **most recent** open item must close first: brackets, undo, backspace, nested tags.
+
+**Shape:** `Stack<T>`: **Push** = put on top · **Pop** = remove the top AND return it · **Peek** = look at the top without removing it. Last in, first out (LIFO).
+
+**Analogy:** a stack of plates: you always take the top one.
+
+---
+
+### Valid Parentheses
+
+**What it asks (one line):** a string of `()[]{}` is valid if every bracket is closed by the same type in the right order.
+`"()[]{}"` → true · `"([)]"` → false · `"({[]})"` → true · `"("` → false · `")"` → false
+
+* **Approach:** walk the string. An **opening** bracket → push it and `continue`. A **closing** bracket → if the stack is **empty**, false; otherwise **Pop** and check it's the matching opener (a switch expression: `')' => '('`, `']' => '['`, `'}' => '{'`). After the loop → valid only if `stack.Count == 0`.
+* **Two checkpoints:** inside the loop (empty stack or wrong match → false) and after the loop (leftover openers → false).
+* **Complexity:** O(n) time, **O(n) space** (the stack can hold up to n characters).
+* **Edge cases:** an empty string (true), a single bracket, only closing brackets.
+
+**30-sec answer:**
+
+> I use a stack, because the most recently opened bracket must be the first to close. Opening brackets are pushed. For a closing bracket, if the stack is empty or the popped bracket doesn't match, it's invalid. At the end, the string is valid only if the stack is empty, so nothing was left open. That's O(n) time and O(n) space.
+
+**Code:** `Workforce.Labs/DSA/ValidParentheses.cs` (11 Dec, 9 tests). Re-solve: overdue (16 Dec).
+
+---
+
+## Pattern 6: "One pass, remember the best so far"
+
+**When to use:** the answer depends on something **earlier** in the array (the minimum so far, the maximum so far), and order matters, so you can't sort.
+
+**Shape:** one loop; update the remembered value first, then compute today's result, then keep the best.
+
+---
+
+### Best Time to Buy and Sell Stock
+
+**What it asks (one line):** buy on one day and sell on a **later** day; return the maximum profit, or 0 if no profit is possible.
+`[7, 1, 5, 3, 6, 4]` → 5 (buy 1, sell 6) · `[7, 6, 4, 3, 1]` → 0 · `[2, 4, 1]` → 2 · `[5]` → 0 · `[]` → 0
+
+* **Brute force:** every buy day × every later sell day. O(n²) time, O(1) space.
+* **Optimal:** `cheapest = prices[0]`, `best = 0`; for each price: **first** update `cheapest`, **then** `profit = price - cheapest`, `best = Math.Max(best, profit)`. O(n) time, **O(1) space**.
+* **Why not sort:** sorting loses the day order, so you could "sell" before you buy (`[7, 1, ...]`: 7 − 1 is not allowed). `[2, 4, 1]` shows the lowest price can come after the best sale.
+* **Slips (13 Dec):** `Math.Max(best, -profit)` (a sign error); computing today's profit with yesterday's cheapest. Guard an empty array first (guard clause, then the main logic).
+
+**30-sec answer:**
+
+> The brute force tries every buy day with every later sell day, O(n²). Better: one pass, remembering the cheapest price seen so far. On each day I update the cheapest, compute today's price minus the cheapest as the profit if I sold today, and keep the best profit. The cheapest is always from today or earlier, so I never sell before buying. O(n) time, O(1) space.
+
+**Code:** `Workforce.Labs/DSA/BestTimeToBuySell.cs` (13 Dec, 5 tests). Re-solve: 16 Dec.
+
+---
+
+## Pattern 7: "Sliding window" (fixed size k)
+
+**When to use:** something about **k consecutive** items (the maximum sum or average of k in a row, k-length checks).
+
+**Shape:** compute the first window once; then for each step **add the item entering** (`nums[i]`) and **subtract the item leaving** (`nums[i - k]`). Each step is O(1), instead of re-adding k numbers.
+
+**Analogy:** a train window: one tree leaves on the left, one new tree enters on the right.
+
+---
+
+### Maximum Average Subarray I
+
+**What it asks (one line):** the highest average of any **k consecutive** numbers.
+`[1, 12, -5, -6, 50, 3]`, k = 4 → 12.75 · `[5]`, 1 → 5 · `[-1, -2, -3]`, 2 → −1.5 · `[4, 2, 1, 3]`, 4 → 2.5
+
+* **Brute force:** re-add every window. O(n × k) time.
+* **Optimal:** `windowSum` = the first k; `bestSum = windowSum`; for `i` from k to the end: `windowSum += nums[i] - nums[i - k]`, `bestSum = Math.Max(bestSum, windowSum)`. Return `(double)bestSum / k`. O(n) time, **O(1) space**.
+* **Two variables:** `windowSum` (changes every slide) and `bestSum` (the best so far).
+* **Space is O(1), not O(n):** only two ints are created; the input array doesn't count (slip, 15 Dec).
+* **Cast before dividing:** `(double)bestSum / k`; `51 / 4` in ints is 12. `double(x)` is C++ syntax, not C#.
+* **Guard:** `k <= 0 || k > nums.Length` (return 0, or throw `ArgumentException` by team convention).
+
+**30-sec answer:**
+
+> Re-adding every window of k numbers is O(n times k). With a sliding window, I sum the first k numbers once, then each step adds the number entering and subtracts the number leaving, keeping the best sum. The average is the best sum divided by k, cast to double first. That's O(n) time and O(1) space.
+
+**Code:** `Workforce.Labs/DSA/MaxAverageSubarray.cs` (15 Dec, 4 tests). Re-solve: 17 Dec.
