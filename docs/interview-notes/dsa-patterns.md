@@ -135,6 +135,23 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 
 ---
 
+### Majority Element
+
+**What it asks (one line):** return the number that appears **more than n / 2 times** (it always exists).
+`[3, 2, 3]` → 3 · `[2, 2, 1, 1, 1, 2, 2]` → 2 · `[5]` → 5
+
+* **Counting:** `dict[num] = dict.GetValueOrDefault(num) + 1;` then `if (dict[num] > nums.Length / 2) return num;` (return early, no need to finish the loop). O(n) time, O(n) space.
+* **Follow-up "O(1) space?": Boyer–Moore voting.** Keep a `candidate` and a `count`: if `count == 0`, take this number as the candidate; same as the candidate → `count++`, different → `count--`. The majority survives because it outnumbers all the others combined. *Analogy:* an election where opposing voters cancel out in pairs.
+* **Slips (16 Dec):** comparing with the array instead of `nums.Length / 2`; `TryGetValue` isn't needed right after adding.
+
+**30-sec answer:**
+
+> I count each number in a dictionary and return as soon as a count goes over half the length: O(n) time and O(n) space. For O(1) space, Boyer–Moore voting keeps one candidate and a counter, cancelling out different numbers in pairs; the majority element survives because it appears more than all the others combined.
+
+**Code:** `Workforce.Labs/DSA/MajorityElement.cs` (16 Dec, 4 tests). Re-solve: travel days.
+
+---
+
 ## Pattern 3: "Put similar things in the same box" (grouping with Dictionary<key, List<T>>)
 
 **When to use:** grouping items that share something: anagrams, employees by department, orders by status.
@@ -359,3 +376,31 @@ Answer structure for any DSA question: **restate → brute force → optimise �
 > Re-adding every window of k numbers is O(n times k). With a sliding window, I sum the first k numbers once, then each step adds the number entering and subtracts the number leaving, keeping the best sum. The average is the best sum divided by k, cast to double first. That's O(n) time and O(1) space.
 
 **Code:** `Workforce.Labs/DSA/MaxAverageSubarray.cs` (15 Dec, 4 tests). Re-solve: 17 Dec.
+
+---
+
+## Pattern 4c: "Two pointers from the end" (merging in place)
+
+**When to use:** merging into an array that has **free space at the end**; writing from the back means you never overwrite data you still need.
+
+---
+
+### Merge Sorted Array
+
+**What it asks (one line):** merge sorted `nums2` into sorted `nums1` **in place**; `nums1` has `m` real numbers followed by `n` placeholder zeros.
+`[1, 2, 3, 0, 0, 0]`, m = 3 + `[2, 5, 6]`, n = 3 → `[1, 2, 2, 3, 5, 6]` · `[4, 5, 6, 0, 0, 0]` + `[1, 2, 3]` → `[1, 2, 3, 4, 5, 6]`
+
+* **Why from the back:** filling from the front would overwrite `nums1`'s real numbers (or force shifting everything, O(n²)).
+* **Pointers:** `i = m - 1` (last real in nums1) · `j = n - 1` (last in nums2) · `write = m + n - 1` (last slot).
+* **Loop while `j >= 0`:** if `i >= 0` and `nums1[i] > nums2[j]` → `nums1[write--] = nums1[i--]`; otherwise `nums1[write--] = nums2[j--]`.
+* **Leftovers:** nums2 left → they get copied in by the same loop; nums1 left → already in place, nothing to do.
+* **The zeros are placeholders** (int's default value): trust `m`, never "look for zeros", because real data can contain 0.
+* **Guard in real code:** `nums1.Length == m + n` and `nums2.Length == n`.
+* **Complexity:** O(m + n) time, O(1) space.
+* *Analogy:* two sorted queues merging into one row, tallest first, into the last empty seat.
+
+**30-sec answer:**
+
+> Filling from the front would overwrite nums1's numbers, so I fill from the back, where the empty slots are. Three pointers: the last real number of each array and the last slot. I put the bigger of the two at the last slot and move that pointer left, looping while nums2 still has numbers; anything left in nums1 is already in place. O(m + n) time, O(1) space.
+
+**Code:** approach done 18 Dec (in the train); code on Sun 20.
