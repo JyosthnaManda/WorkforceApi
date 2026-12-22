@@ -70,8 +70,9 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 //Section("DSA: Majority Element"); MajorityElement.Run();
 //Section("DSA: Valid Parentheses V2"); ValidParenthesesV2.Run();
 //Section("DSA: Max Average SubArray V2"); MaxAverageSubarrayV2.Run();
-//Section("DSA: Max Sorted Array"); MergeSortedArray.Run();
-Section("DSA: Majority Element V2"); MajorityElementV2.Run();
+//Section("DSA: Merge Sorted Array"); MergeSortedArray.Run();
+//Section("DSA: Majority Element V2"); MajorityElementV2.Run();
+Section("DSA: Merge Sorted Array V2"); MergeSortedArrayV2.Run();
 static void Section(string title)
 {
     Console.WriteLine();
